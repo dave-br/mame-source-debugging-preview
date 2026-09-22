@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MAME Layout Scripting &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>MAME Layout Scripting &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -76,6 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="poly_manager.html">Software 3D Rendering in MAME</a></li>
 <li class="toctree-l2"><a class="reference internal" href="audio_effects.html">Audio effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="osd_audio.html">OSD audio support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgfx_vector_crt.html">BGFX vector CRT renderer</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../security.html">MAME and security concerns</a></li>
@@ -155,7 +156,7 @@ descriptions of MAME’s Lua interface, see <a class="reference internal" href="
 <section id="espial-joystick-split-across-ports">
 <span id="layscript-examples-espial"></span><h3><a class="toc-backref" href="#id3" role="doc-backlink">Espial: joystick split across ports</a><a class="headerlink" href="#espial-joystick-split-across-ports" title="Link to this heading">¶</a></h3>
 <p>Take a look at the player input definitions for Espial:</p>
-<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_START</span><span class="p">(</span><span class="s">&quot;IN1&quot;</span><span class="p">)</span>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_START</span><span class="p">(</span><span class="s">"IN1"</span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_START1</span><span class="w"> </span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_START2</span><span class="w"> </span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_JOYSTICK_LEFT</span><span class="w"> </span><span class="p">)</span><span class="w">  </span><span class="n">PORT_8WAY</span><span class="w"> </span><span class="n">PORT_COCKTAIL</span>
@@ -165,7 +166,7 @@ descriptions of MAME’s Lua interface, see <a class="reference internal" href="
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x40</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_JOYSTICK_DOWN</span><span class="w"> </span><span class="p">)</span><span class="w">  </span><span class="n">PORT_8WAY</span><span class="w"> </span><span class="n">PORT_COCKTAIL</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_BUTTON2</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">PORT_COCKTAIL</span>
 
-<span class="n">PORT_START</span><span class="p">(</span><span class="s">&quot;IN2&quot;</span><span class="p">)</span>
+<span class="n">PORT_START</span><span class="p">(</span><span class="s">"IN2"</span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_UNKNOWN</span><span class="w"> </span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_COIN1</span><span class="w"> </span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="n">IP_ACTIVE_HIGH</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_UNKNOWN</span><span class="w"> </span><span class="p">)</span>
@@ -186,56 +187,56 @@ as a separate element because the bits for the switches aren’t arranged the sa
 way.</p>
 <p>We can overcome these limitations using a script to read the player inputs and
 set the items’ element state:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
-<span class="nt">&lt;mamelayout</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="nt">&lt;mamelayout</span><span class="w"> </span><span class="na">version=</span><span class="s">"2"</span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- element for drawing a joystick --&gt;</span>
 <span class="w">    </span><span class="cm">&lt;!-- up = 1 (bit 0), down = 2 (bit 1), left = 4 (bit 2), right = 8 (bit 3) --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;stick&quot;</span><span class="w"> </span><span class="na">defstate=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x0&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_c.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x1&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_u.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x9&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_ur.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x8&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_r.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0xa&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_dr.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x2&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_d.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x6&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_dl.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x4&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_l.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;0x5&quot;</span><span class="w"> </span><span class="na">file=</span><span class="s">&quot;stick_ul.svg&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">"stick"</span><span class="w"> </span><span class="na">defstate=</span><span class="s">"0"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x0"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_c.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x1"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_u.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x9"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_ur.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x8"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_r.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0xa"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_dr.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x2"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_d.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x6"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_dl.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x4"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_l.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;image</span><span class="w"> </span><span class="na">state=</span><span class="s">"0x5"</span><span class="w"> </span><span class="na">file=</span><span class="s">"stick_ul.svg"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/element&gt;</span>
 
-<span class="w">    </span><span class="cm">&lt;!-- we&#39;ll warn the user if the layout plugin isn&#39;t enabled --&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- we'll warn the user if the layout plugin isn't enabled --&gt;</span>
 <span class="w">    </span><span class="cm">&lt;!-- draw only when state is 1, and set the default state to 1 so warning is visible initially --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;warning&quot;</span><span class="w"> </span><span class="na">defstate=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;text</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">string=</span><span class="s">&quot;This view requires the layout plugin.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">"warning"</span><span class="w"> </span><span class="na">defstate=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;text</span><span class="w"> </span><span class="na">state=</span><span class="s">"1"</span><span class="w"> </span><span class="na">string=</span><span class="s">"This view requires the layout plugin."</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- view showing the screen and joysticks on a cocktail cabinet --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;view</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Joystick Display&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;view</span><span class="w"> </span><span class="na">name=</span><span class="s">"Joystick Display"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- draw the screen with correct aspect ratio --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;screen</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;screen</span><span class="w"> </span><span class="na">index=</span><span class="s">"0"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0"</span><span class="w"> </span><span class="na">width=</span><span class="s">"4"</span><span class="w"> </span><span class="na">height=</span><span class="s">"3"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/screen&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- first joystick, id attribute allows script to find item --&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- no bindings, state will be set by the script --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;joy_p1&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;stick&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"joy_p1"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"stick"</span><span class="nt">&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- position below the screen --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">xc=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">yc=</span><span class="s">&quot;3.35&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.5&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">xc=</span><span class="s">"2"</span><span class="w"> </span><span class="na">yc=</span><span class="s">"3.35"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.5"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.5"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- second joystick, id attribute allows script to find item --&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- no bindings, state will be set by the script --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;joy_p2&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;stick&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"joy_p2"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"stick"</span><span class="nt">&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- screen is flipped for second player, so rotate by 180 degrees --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;orientation</span><span class="w"> </span><span class="na">rotate=</span><span class="s">&quot;180&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;orientation</span><span class="w"> </span><span class="na">rotate=</span><span class="s">"180"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- position above the screen --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">xc=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">yc=</span><span class="s">&quot;-0.35&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.5&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">xc=</span><span class="s">"2"</span><span class="w"> </span><span class="na">yc=</span><span class="s">"-0.35"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.5"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.5"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- warning text item also has id attribute so the script can find it --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;warning&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;warning&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"warning"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"warning"</span><span class="nt">&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- position over the screen near the bottom --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2.6&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;3.6&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.2"</span><span class="w"> </span><span class="na">y=</span><span class="s">"2.6"</span><span class="w"> </span><span class="na">width=</span><span class="s">"3.6"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.2"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/view&gt;</span>
 
@@ -247,17 +248,17 @@ set the items’ element state:</p>
 <span class="cp">        file:set_resolve_tags_callback(</span>
 <span class="cp">                function ()</span>
 <span class="cp">                    -- file.device is the device that caused the layout to be loaded</span>
-<span class="cp">                    -- in this case, it&#39;s the root machine driver for espial</span>
+<span class="cp">                    -- in this case, it's the root machine driver for espial</span>
 <span class="cp">                    -- look up the two I/O ports we need to be able to read</span>
-<span class="cp">                    local in1 = file.device:ioport(&quot;IN1&quot;)</span>
-<span class="cp">                    local in2 = file.device:ioport(&quot;IN2&quot;)</span>
+<span class="cp">                    local in1 = file.device:ioport("IN1")</span>
+<span class="cp">                    local in2 = file.device:ioport("IN2")</span>
 
 <span class="cp">                    -- look up the view items for showing the joystick state</span>
-<span class="cp">                    local p1_stick = file.views[&quot;Joystick Display&quot;].items[&quot;joy_p1&quot;]</span>
-<span class="cp">                    local p2_stick = file.views[&quot;Joystick Display&quot;].items[&quot;joy_p2&quot;]</span>
+<span class="cp">                    local p1_stick = file.views["Joystick Display"].items["joy_p1"]</span>
+<span class="cp">                    local p2_stick = file.views["Joystick Display"].items["joy_p2"]</span>
 
 <span class="cp">                    -- set a function to call before adding the view items to the render target</span>
-<span class="cp">                    file.views[&quot;Joystick Display&quot;]:set_prepare_items_callback(</span>
+<span class="cp">                    file.views["Joystick Display"]:set_prepare_items_callback(</span>
 <span class="cp">                            function ()</span>
 <span class="cp">                                -- read the two player input I/O ports</span>
 <span class="cp">                                local in1_val = in1:read()</span>
@@ -279,7 +280,7 @@ set the items’ element state:</p>
 <span class="cp">                            end)</span>
 
 <span class="cp">                    -- hide the warning, since if we got here the script is running</span>
-<span class="cp">                    file.views[&quot;Joystick Display&quot;].items[&quot;warning&quot;]:set_state(0)</span>
+<span class="cp">                    file.views["Joystick Display"].items["warning"]:set_state(0)</span>
 <span class="cp">                end)</span>
 <span class="cp">    ]]&gt;</span><span class="nt">&lt;/script&gt;</span>
 
@@ -318,93 +319,93 @@ element.</p>
 <p>We’ll make a layout that shows the position of the flight yoke for Atari Star
 Wars.  The input ports are straightforward – each analog axis produces a value
 in the range from 0x00 (0) to 0xff (255), inclusive:</p>
-<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_START</span><span class="p">(</span><span class="s">&quot;STICKY&quot;</span><span class="p">)</span>
+<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">PORT_START</span><span class="p">(</span><span class="s">"STICKY"</span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0xff</span><span class="p">,</span><span class="w"> </span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_AD_STICK_Y</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">PORT_SENSITIVITY</span><span class="p">(</span><span class="mi">70</span><span class="p">)</span><span class="w"> </span><span class="n">PORT_KEYDELTA</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
 
-<span class="n">PORT_START</span><span class="p">(</span><span class="s">&quot;STICKX&quot;</span><span class="p">)</span>
+<span class="n">PORT_START</span><span class="p">(</span><span class="s">"STICKX"</span><span class="p">)</span>
 <span class="n">PORT_BIT</span><span class="p">(</span><span class="w"> </span><span class="mh">0xff</span><span class="p">,</span><span class="w"> </span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="n">IPT_AD_STICK_X</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="n">PORT_SENSITIVITY</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span><span class="w"> </span><span class="n">PORT_KEYDELTA</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>Here’s our layout file:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
-<span class="nt">&lt;mamelayout</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="nt">&lt;mamelayout</span><span class="w"> </span><span class="na">version=</span><span class="s">"2"</span><span class="nt">&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- a square with a white outline 1% of its width --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;outline&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.00&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.00&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.00&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.99&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.00&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.00&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.99&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.00&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;1.00&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">"outline"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.00"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.00"</span><span class="w"> </span><span class="na">width=</span><span class="s">"1.00"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.01"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.00"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.99"</span><span class="w"> </span><span class="na">width=</span><span class="s">"1.00"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.01"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.00"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.00"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">height=</span><span class="s">"1.00"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.99"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.00"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">height=</span><span class="s">"1.00"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- a rectangle with a vertical line 10% of its width down the middle --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;line&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">"line"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- use a transparent rectangle to force element dimensions --&gt;</span>
 <span class="w">        </span><span class="nt">&lt;rect&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">            </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">alpha=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.1"</span><span class="w"> </span><span class="na">height=</span><span class="s">"1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">alpha=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/rect&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- this is the visible white line --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.045&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.045"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">height=</span><span class="s">"1"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- an outlined square inset by 20% with lines 10% of the element width/height --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;box&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">"box"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- use a transparent rectangle to force element dimensions --&gt;</span>
 <span class="w">        </span><span class="nt">&lt;rect&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">            </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">alpha=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.1"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;color</span><span class="w"> </span><span class="na">alpha=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/rect&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- draw the outline of a square --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.06&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.07&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.06&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.06&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
-<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.07&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0.02&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.01&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.06&quot;</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.02"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.02"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.06"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.01"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.02"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.07"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.06"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.01"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.02"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.02"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.06"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
+<span class="w">        </span><span class="nt">&lt;rect&gt;&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.07"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0.02"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.01"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.06"</span><span class="w"> </span><span class="nt">/&gt;&lt;/rect&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/element&gt;</span>
 
-<span class="w">    </span><span class="cm">&lt;!-- we&#39;ll warn the user if the layout plugin isn&#39;t enabled --&gt;</span>
+<span class="w">    </span><span class="cm">&lt;!-- we'll warn the user if the layout plugin isn't enabled --&gt;</span>
 <span class="w">    </span><span class="cm">&lt;!-- draw only when state is 1, and set the default state to 1 so warning is visible initially --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;warning&quot;</span><span class="w"> </span><span class="na">defstate=</span><span class="s">&quot;1&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;text</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">string=</span><span class="s">&quot;This view requires the layout plugin.&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">name=</span><span class="s">"warning"</span><span class="w"> </span><span class="na">defstate=</span><span class="s">"1"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;text</span><span class="w"> </span><span class="na">state=</span><span class="s">"1"</span><span class="w"> </span><span class="na">string=</span><span class="s">"This view requires the layout plugin."</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">    </span><span class="cm">&lt;!-- view showing the screen and flight yoke position --&gt;</span>
-<span class="w">    </span><span class="nt">&lt;view</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;Analog Control Display&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;view</span><span class="w"> </span><span class="na">name=</span><span class="s">"Analog Control Display"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- draw the screen with correct aspect ratio --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;screen</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;4&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;3&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;screen</span><span class="w"> </span><span class="na">index=</span><span class="s">"0"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0"</span><span class="w"> </span><span class="na">y=</span><span class="s">"0"</span><span class="w"> </span><span class="na">width=</span><span class="s">"4"</span><span class="w"> </span><span class="na">height=</span><span class="s">"3"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/screen&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- draw the white outlined square to the right of the screen near the bottom --&gt;</span>
 <span class="w">        </span><span class="cm">&lt;!-- the script uses the size of this item to determine movement ranges --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;outline&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;outline&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4.1&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;1.9&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;1.0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"outline"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"outline"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"4.1"</span><span class="w"> </span><span class="na">y=</span><span class="s">"1.9"</span><span class="w"> </span><span class="na">width=</span><span class="s">"1.0"</span><span class="w"> </span><span class="na">height=</span><span class="s">"1.0"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- vertical line for displaying X axis input --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;vertical&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;line&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"vertical"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"line"</span><span class="nt">&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- element draws a vertical line, no need to rotate it --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;orientation</span><span class="w"> </span><span class="na">rotate=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;orientation</span><span class="w"> </span><span class="na">rotate=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- centre it in the square horizontally, using the full height --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4.55&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;1.9&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"4.55"</span><span class="w"> </span><span class="na">y=</span><span class="s">"1.9"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.1"</span><span class="w"> </span><span class="na">height=</span><span class="s">"1"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- horizontal line for displaying Y axis input --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;horizontal&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;line&quot;</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"horizontal"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"line"</span><span class="nt">&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- rotate the element by 90 degrees to get a horizontal line --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;orientation</span><span class="w"> </span><span class="na">rotate=</span><span class="s">&quot;90&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;orientation</span><span class="w"> </span><span class="na">rotate=</span><span class="s">"90"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- centre it in the square vertically, using the full width --&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4.1&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2.35&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"4.1"</span><span class="w"> </span><span class="na">y=</span><span class="s">"2.35"</span><span class="w"> </span><span class="na">width=</span><span class="s">"1"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.1"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- draw a small box at the intersection of the vertical and horizontal lines --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;box&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;box&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;4.55&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2.35&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"box"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"box"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"4.55"</span><span class="w"> </span><span class="na">y=</span><span class="s">"2.35"</span><span class="w"> </span><span class="na">width=</span><span class="s">"0.1"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.1"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 
 <span class="w">        </span><span class="cm">&lt;!-- draw the warning text over the screen near the bottom --&gt;</span>
-<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">&quot;warning&quot;</span><span class="w"> </span><span class="na">ref=</span><span class="s">&quot;warning&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="na">y=</span><span class="s">&quot;2.6&quot;</span><span class="w"> </span><span class="na">width=</span><span class="s">&quot;3.6&quot;</span><span class="w"> </span><span class="na">height=</span><span class="s">&quot;0.2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;element</span><span class="w"> </span><span class="na">id=</span><span class="s">"warning"</span><span class="w"> </span><span class="na">ref=</span><span class="s">"warning"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;bounds</span><span class="w"> </span><span class="na">x=</span><span class="s">"0.2"</span><span class="w"> </span><span class="na">y=</span><span class="s">"2.6"</span><span class="w"> </span><span class="na">width=</span><span class="s">"3.6"</span><span class="w"> </span><span class="na">height=</span><span class="s">"0.2"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/element&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/view&gt;</span>
 
@@ -416,13 +417,13 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 <span class="cp">        file:set_resolve_tags_callback(</span>
 <span class="cp">                function ()</span>
 <span class="cp">                    -- file.device is the device that caused the layout to be loaded</span>
-<span class="cp">                    -- in this case, it&#39;s the root machine driver for starwars</span>
+<span class="cp">                    -- in this case, it's the root machine driver for starwars</span>
 <span class="cp">                    -- find the analog axis inputs</span>
-<span class="cp">                    local x_input = file.device:ioport(&quot;STICKX&quot;)</span>
-<span class="cp">                    local y_input = file.device:ioport(&quot;STICKY&quot;)</span>
+<span class="cp">                    local x_input = file.device:ioport("STICKX")</span>
+<span class="cp">                    local y_input = file.device:ioport("STICKY")</span>
 
 <span class="cp">                    -- find the outline item</span>
-<span class="cp">                    local outline_item = file.views[&quot;Analog Control Display&quot;].items[&quot;outline&quot;]</span>
+<span class="cp">                    local outline_item = file.views["Analog Control Display"].items["outline"]</span>
 
 <span class="cp">                    -- variables for keeping state across callbacks</span>
 <span class="cp">                    local outline_bounds    -- bounds of the outlined square</span>
@@ -432,7 +433,7 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 
 <span class="cp">                    -- set a function to call when view dimensions have been recalculated</span>
 <span class="cp">                    -- this can happen when when the window is resized or scaling options are changed</span>
-<span class="cp">                    file.views[&quot;Analog Control Display&quot;]:set_recomputed_callback(</span>
+<span class="cp">                    file.views["Analog Control Display"]:set_recomputed_callback(</span>
 <span class="cp">                            function ()</span>
 <span class="cp">                                -- get the bounds of the outlined square</span>
 <span class="cp">                                outline_bounds = outline_item.bounds</span>
@@ -447,7 +448,7 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 <span class="cp">                            end)</span>
 
 <span class="cp">                    -- set a function to call before adding the view items to the render target</span>
-<span class="cp">                    file.views[&quot;Analog Control Display&quot;]:set_prepare_items_callback(</span>
+<span class="cp">                    file.views["Analog Control Display"]:set_prepare_items_callback(</span>
 <span class="cp">                            function ()</span>
 <span class="cp">                                -- read analog axes, reverse Y axis as zero is at the bottom</span>
 <span class="cp">                                local x = x_input:read() &amp; 0xff</span>
@@ -459,7 +460,7 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 <span class="cp">                            end)</span>
 
 <span class="cp">                    -- set a function to supply the bounds for the vertical line</span>
-<span class="cp">                    file.views[&quot;Analog Control Display&quot;].items[&quot;vertical&quot;]:set_bounds_callback(</span>
+<span class="cp">                    file.views["Analog Control Display"].items["vertical"]:set_bounds_callback(</span>
 <span class="cp">                            function ()</span>
 <span class="cp">                                -- create a new render bounds object (starts as a unit square)</span>
 <span class="cp">                                local result = emu.render_bounds()</span>
@@ -473,7 +474,7 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 <span class="cp">                            end)</span>
 
 <span class="cp">                    -- set a function to supply the bounds for the horizontal line</span>
-<span class="cp">                    file.views[&quot;Analog Control Display&quot;].items[&quot;horizontal&quot;]:set_bounds_callback(</span>
+<span class="cp">                    file.views["Analog Control Display"].items["horizontal"]:set_bounds_callback(</span>
 <span class="cp">                            function ()</span>
 <span class="cp">                                -- create a new render bounds object (starts as a unit square)</span>
 <span class="cp">                                local result = emu.render_bounds()</span>
@@ -487,7 +488,7 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 <span class="cp">                            end)</span>
 
 <span class="cp">                    -- set a function to supply the bounds for the box at the intersection of the lines</span>
-<span class="cp">                    file.views[&quot;Analog Control Display&quot;].items[&quot;box&quot;]:set_bounds_callback(</span>
+<span class="cp">                    file.views["Analog Control Display"].items["box"]:set_bounds_callback(</span>
 <span class="cp">                            function ()</span>
 <span class="cp">                                -- create a new render bounds object (starts as a unit square)</span>
 <span class="cp">                                local result = emu.render_bounds()</span>
@@ -501,7 +502,7 @@ in the range from 0x00 (0) to 0xff (255), inclusive:</p>
 <span class="cp">                            end)</span>
 
 <span class="cp">                    -- hide the warning, since if we got here the script is running</span>
-<span class="cp">                    file.views[&quot;Analog Control Display&quot;].items[&quot;warning&quot;]:set_state(0)</span>
+<span class="cp">                    file.views["Analog Control Display"].items["warning"]:set_state(0)</span>
 <span class="cp">                end)</span>
 <span class="cp">    ]]&gt;</span><span class="nt">&lt;/script&gt;</span>
 

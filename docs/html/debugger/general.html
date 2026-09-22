@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>General Debugger Commands &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>General Debugger Commands &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -140,6 +140,12 @@
 <dt><a class="reference internal" href="#debugger-command-source"><span class="std std-ref">source</span></a></dt><dd><p>read commands from file and executes them one by one</p>
 </dd>
 <dt><a class="reference internal" href="#debugger-command-time"><span class="std std-ref">time</span></a></dt><dd><p>prints the current machine time to the console</p>
+</dd>
+<dt><a class="reference internal" href="#debugger-command-sdlist"><span class="std std-ref">sdlist</span></a></dt><dd><p>lists all source-level debugging information files loaded on startup</p>
+</dd>
+<dt><a class="reference internal" href="#debugger-command-sdenable"><span class="std std-ref">sdenable</span></a></dt><dd><p>enables the specified source-level debugging information file</p>
+</dd>
+<dt><a class="reference internal" href="#debugger-command-sddisable"><span class="std std-ref">sddisable</span></a></dt><dd><p>disables the specified source-level debugging information file</p>
 </dd>
 <dt><a class="reference internal" href="#debugger-command-sdoffset"><span class="std std-ref">sdoffset</span></a></dt><dd><p>sets the address offset to be used by source-level debugging</p>
 </dd>
@@ -544,11 +550,45 @@ file.</p>
 </dl>
 <p>Back to <a class="reference internal" href="#debugger-general-list"><span class="std std-ref">General Debugger Commands</span></a></p>
 </section>
+<section id="sdlist">
+<span id="debugger-command-sdlist"></span><h2>sdlist<a class="headerlink" href="#sdlist" title="Link to this heading">¶</a></h2>
+<p>Lists all <a class="reference internal" href="index.html#srcdbg-mdi"><span class="std std-ref">source-level debugging information files</span></a>
+loaded on startup, along with their indices.</p>
+<p>Example:</p>
+<p><code class="docutils literal notranslate"><span class="pre">sdlist</span></code></p>
+<p>Back to <a class="reference internal" href="#debugger-general-list"><span class="std std-ref">General Debugger Commands</span></a></p>
+</section>
+<section id="sdenable">
+<span id="debugger-command-sdenable"></span><h2>sdenable<a class="headerlink" href="#sdenable" title="Link to this heading">¶</a></h2>
+<p>Enables the <a class="reference internal" href="index.html#srcdbg-mdi"><span class="std std-ref">source-level debugging information file</span></a>
+with the specified index.
+This is intended for use during <a class="reference internal" href="index.html#srcdbg-mmuaware"><span class="std std-ref">MMU-aware debugging</span></a>
+of an application that bank-switches its code in and out of the logical address space.</p>
+<p>Example:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">sdenable</span> <span class="pre">3</span></code></dt><dd><p>Enable the debugging information file with index 3.</p>
+</dd>
+</dl>
+<p>Back to <a class="reference internal" href="#debugger-general-list"><span class="std std-ref">General Debugger Commands</span></a></p>
+</section>
+<section id="sddisable">
+<span id="debugger-command-sddisable"></span><h2>sddisable<a class="headerlink" href="#sddisable" title="Link to this heading">¶</a></h2>
+<p>Disables the specified <a class="reference internal" href="index.html#srcdbg-mdi"><span class="std std-ref">source-level debugging information file</span></a>
+with the specified index.
+This is intended for use during <a class="reference internal" href="index.html#srcdbg-mmuaware"><span class="std std-ref">MMU-aware debugging</span></a>
+of an application that bank-switches its code in and out of the logical address space.</p>
+<p>Example:</p>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">sddisable</span> <span class="pre">0</span></code></dt><dd><p>Disable the debugging information file with index 0.</p>
+</dd>
+</dl>
+<p>Back to <a class="reference internal" href="#debugger-general-list"><span class="std std-ref">General Debugger Commands</span></a></p>
+</section>
 <section id="sdoffset">
 <span id="debugger-command-sdoffset"></span><h2>sdoffset<a class="headerlink" href="#sdoffset" title="Link to this heading">¶</a></h2>
 <p>Sets the <a class="reference internal" href="index.html#srcdbg-offsets"><span class="std std-ref">address offset</span></a> to be used by
 <a class="reference internal" href="index.html#srcdbg"><span class="std std-ref">source-level debugging</span></a></p>
-<p>Examples:</p>
+<p>Example:</p>
 <dl class="simple">
 <dt><code class="docutils literal notranslate"><span class="pre">sdoffset</span> <span class="pre">E000</span></code></dt><dd><p>Apply an offset of $E000 to all addresses present
 in the <a class="reference internal" href="index.html#srcdbg-mdi"><span class="std std-ref">MAME Debugging Information File</span></a>.</p>

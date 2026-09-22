@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OSD audio support &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>OSD audio support &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,13 +13,13 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="MAME and security concerns" href="../security.html" />
+    <link rel="next" title="BGFX vector CRT renderer" href="bgfx_vector_crt.html" />
     <link rel="prev" title="Audio effects" href="audio_effects.html" /> 
 </head>
 
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -76,6 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="poly_manager.html">Software 3D Rendering in MAME</a></li>
 <li class="toctree-l2"><a class="reference internal" href="audio_effects.html">Audio effects</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">OSD audio support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgfx_vector_crt.html">BGFX vector CRT renderer</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../security.html">MAME and security concerns</a></li>
@@ -153,12 +154,12 @@ name for the UI.</p></li>
 <p>Adding a module is done by adding a cpp file to src/osd/modules/sound
 which follows this structure,</p>
 <div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="c1">// License/copyright</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;sound_module.h&quot;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;modules/osdmodules.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"sound_module.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"modules/osdmodules.h"</span>
 
 <span class="cp">#ifdef MODULE_SUPPORT_KEY</span>
 
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;modules/lib/osdobj_common.h&quot;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"modules/lib/osdobj_common.h"</span>
 
 <span class="c1">// [...]</span>
 <span class="k">namespace</span><span class="w"> </span><span class="nn">osd</span><span class="w"> </span><span class="p">{</span>
@@ -166,7 +167,7 @@ which follows this structure,</p>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">sound_module_class</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">osd_module</span><span class="p">,</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">sound_module</span>
 <span class="p">{</span>
-<span class="w">   </span><span class="n">sound_module_class</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">osd_module</span><span class="p">(</span><span class="n">OSD_SOUND_PROVIDER</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;module_name&quot;</span><span class="p">),</span>
+<span class="w">   </span><span class="n">sound_module_class</span><span class="p">()</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">osd_module</span><span class="p">(</span><span class="n">OSD_SOUND_PROVIDER</span><span class="p">,</span><span class="w"> </span><span class="s">"module_name"</span><span class="p">),</span>
 <span class="w">                          </span><span class="n">sound_module</span><span class="p">()</span>
 <span class="w">   </span><span class="c1">// ...</span>
 <span class="p">};</span>
@@ -175,7 +176,7 @@ which follows this structure,</p>
 <span class="p">}</span>
 <span class="cp">#else</span>
 <span class="k">namespace</span><span class="w"> </span><span class="nn">osd</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="p">{</span>
-<span class="w">  </span><span class="n">MODULE_NOT_SUPPORTED</span><span class="p">(</span><span class="n">sound_module_class</span><span class="p">,</span><span class="w"> </span><span class="n">OSD_SOUND_PROVIDER</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;module_name&quot;</span><span class="p">)</span>
+<span class="w">  </span><span class="n">MODULE_NOT_SUPPORTED</span><span class="p">(</span><span class="n">sound_module_class</span><span class="p">,</span><span class="w"> </span><span class="n">OSD_SOUND_PROVIDER</span><span class="p">,</span><span class="w"> </span><span class="s">"module_name"</span><span class="p">)</span>
 <span class="p">}}</span>
 <span class="cp">#endif</span>
 
@@ -402,7 +403,7 @@ locking should be enough to ensure that.</p>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
         <a href="audio_effects.html" class="btn btn-neutral float-left" title="Audio effects" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="../security.html" class="btn btn-neutral float-right" title="MAME and security concerns" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="bgfx_vector_crt.html" class="btn btn-neutral float-right" title="BGFX vector CRT renderer" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lua Core Classes &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>Lua Core Classes &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -101,21 +101,22 @@
 to Lua scripts.</p>
 <nav class="contents local" id="contents">
 <ul class="simple">
-<li><p><a class="reference internal" href="#notifier-subscription" id="id25">Notifier subscription</a></p></li>
-<li><p><a class="reference internal" href="#attotime" id="id26">Attotime</a></p></li>
-<li><p><a class="reference internal" href="#mame-machine-manager" id="id27">MAME machine manager</a></p></li>
-<li><p><a class="reference internal" href="#running-machine" id="id28">Running machine</a></p></li>
-<li><p><a class="reference internal" href="#video-manager" id="id29">Video manager</a></p></li>
-<li><p><a class="reference internal" href="#sound-manager" id="id30">Sound manager</a></p></li>
-<li><p><a class="reference internal" href="#output-manager" id="id31">Output manager</a></p></li>
-<li><p><a class="reference internal" href="#parameters-manager" id="id32">Parameters manager</a></p></li>
-<li><p><a class="reference internal" href="#ui-manager" id="id33">UI manager</a></p></li>
-<li><p><a class="reference internal" href="#system-driver-metadata" id="id34">System driver metadata</a></p></li>
-<li><p><a class="reference internal" href="#lua-plugin" id="id35">Lua plugin</a></p></li>
+<li><p><a class="reference internal" href="#notifier-subscription" id="id26">Notifier subscription</a></p></li>
+<li><p><a class="reference internal" href="#attotime" id="id27">Attotime</a></p></li>
+<li><p><a class="reference internal" href="#output-proxy" id="id28">Output proxy</a></p></li>
+<li><p><a class="reference internal" href="#mame-machine-manager" id="id29">MAME machine manager</a></p></li>
+<li><p><a class="reference internal" href="#running-machine" id="id30">Running machine</a></p></li>
+<li><p><a class="reference internal" href="#video-manager" id="id31">Video manager</a></p></li>
+<li><p><a class="reference internal" href="#sound-manager" id="id32">Sound manager</a></p></li>
+<li><p><a class="reference internal" href="#output-manager" id="id33">Output manager</a></p></li>
+<li><p><a class="reference internal" href="#parameters-manager" id="id34">Parameters manager</a></p></li>
+<li><p><a class="reference internal" href="#ui-manager" id="id35">UI manager</a></p></li>
+<li><p><a class="reference internal" href="#system-driver-metadata" id="id36">System driver metadata</a></p></li>
+<li><p><a class="reference internal" href="#lua-plugin" id="id37">Lua plugin</a></p></li>
 </ul>
 </nav>
 <section id="notifier-subscription">
-<span id="luascript-ref-notifiersub"></span><h2><a class="toc-backref" href="#id25" role="doc-backlink">Notifier subscription</a><a class="headerlink" href="#notifier-subscription" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-notifiersub"></span><h2><a class="toc-backref" href="#id26" role="doc-backlink">Notifier subscription</a><a class="headerlink" href="#notifier-subscription" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">util::notifier_subscription</span></code> class, which manages a subscription
 to a broadcast notification.</p>
 <section id="methods">
@@ -137,7 +138,7 @@ notifier is destroyed.</p>
 </section>
 </section>
 <section id="attotime">
-<span id="luascript-ref-attotime"></span><h2><a class="toc-backref" href="#id26" role="doc-backlink">Attotime</a><a class="headerlink" href="#attotime" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-attotime"></span><h2><a class="toc-backref" href="#id27" role="doc-backlink">Attotime</a><a class="headerlink" href="#attotime" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">attotime</span></code> class, which represents a high-precision time
 interval.  Attotime values support addition and subtraction with other attotime
 values, and multiplication and division by integers.</p>
@@ -216,20 +217,50 @@ interval.</p>
 </dl>
 </section>
 </section>
-<section id="mame-machine-manager">
-<span id="luascript-ref-mameman"></span><h2><a class="toc-backref" href="#id27" role="doc-backlink">MAME machine manager</a><a class="headerlink" href="#mame-machine-manager" title="Link to this heading">¶</a></h2>
-<p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">mame_machine_manager</span></code> class, which holds the running machine, UI
-manager, and other global components.</p>
+<section id="output-proxy">
+<span id="luascript-ref-outputproxy"></span><h2><a class="toc-backref" href="#id28" role="doc-backlink">Output proxy</a><a class="headerlink" href="#output-proxy" title="Link to this heading">¶</a></h2>
+<p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">output_proxy</span></code> class, which can be used to get or set the value
+of an output.</p>
 <section id="id3">
 <h3>Instantiation<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<dl class="simple">
+<dt>manager.machine.devices[tag]:output(name)</dt><dd><p>Gets a proxy to an output by name relative to a device.  The output will not
+be created if it does not already exist.</p>
+</dd>
+</dl>
+</section>
+<section id="id4">
+<h3>Methods<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<dl class="simple">
+<dt>output:exists()</dt><dd><p>Returns a Boolean indicating whether the output exists.</p>
+</dd>
+<dt>output:name()</dt><dd><p>Returns the output’s name if it exists, or <code class="docutils literal notranslate"><span class="pre">nil</span></code> otherwise.</p>
+</dd>
+<dt>output:get()</dt><dd><p>Returns the current value of the output if it exists, or a value stored by
+the output proxy if the output does no exist.</p>
+</dd>
+<dt>output:set(val)</dt><dd><p>Sets the value of the output if it exists, or stores the value in the output
+proxy if the output does not exist.  Note that if the output does not exist,
+the new value will not be reflected by other output proxies created with the
+same device and name</p>
+</dd>
+</dl>
+</section>
+</section>
+<section id="mame-machine-manager">
+<span id="luascript-ref-mameman"></span><h2><a class="toc-backref" href="#id29" role="doc-backlink">MAME machine manager</a><a class="headerlink" href="#mame-machine-manager" title="Link to this heading">¶</a></h2>
+<p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">mame_machine_manager</span></code> class, which holds the running machine, UI
+manager, and other global components.</p>
+<section id="id5">
+<h3>Instantiation<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager</dt><dd><p>The MAME machine manager is available as a global variable in the Lua
 environment.</p>
 </dd>
 </dl>
 </section>
-<section id="id4">
-<h3>Properties<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>Properties<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.machine (read-only)</dt><dd><p>The <a class="reference internal" href="#luascript-ref-machine"><span class="std std-ref">running machine</span></a> for the current emulation
 session.</p>
@@ -247,19 +278,19 @@ methods have O(n) complexity.</p>
 </section>
 </section>
 <section id="running-machine">
-<span id="luascript-ref-machine"></span><h2><a class="toc-backref" href="#id28" role="doc-backlink">Running machine</a><a class="headerlink" href="#running-machine" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-machine"></span><h2><a class="toc-backref" href="#id30" role="doc-backlink">Running machine</a><a class="headerlink" href="#running-machine" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">running_machine</span></code> class, which represents an emulation session.
 It provides access to the other core objects that implement an emulation session
 as well as the emulated device tree.</p>
-<section id="id5">
-<h3>Instantiation<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3>Instantiation<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.machine</dt><dd><p>Gets the running machine instance for the current emulation session.</p>
 </dd>
 </dl>
 </section>
-<section id="id6">
-<h3>Methods<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>Methods<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>machine:exit()</dt><dd><p>Schedules an exit from the current emulation session.  This will either
 return to the system selection menu or exit the application, depending on
@@ -296,8 +327,8 @@ debugger window, written to a file, or written to the standard error output.</p>
 </dd>
 </dl>
 </section>
-<section id="id7">
-<h3>Properties<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<section id="id9">
+<h3>Properties<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>machine.time (read-only)</dt><dd><p>The elapsed emulated time for the current session as an
 <a class="reference internal" href="#luascript-ref-attotime"><span class="std std-ref">attotime</span></a>.</p>
@@ -374,18 +405,18 @@ system.</p>
 </section>
 </section>
 <section id="video-manager">
-<span id="luascript-ref-videoman"></span><h2><a class="toc-backref" href="#id29" role="doc-backlink">Video manager</a><a class="headerlink" href="#video-manager" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-videoman"></span><h2><a class="toc-backref" href="#id31" role="doc-backlink">Video manager</a><a class="headerlink" href="#video-manager" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">video_manager</span></code> class, which is responsible for coordinating
 emulated video drawing, speed throttling, and reading host inputs.</p>
-<section id="id8">
-<h3>Instantiation<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<section id="id10">
+<h3>Instantiation<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.machine.video</dt><dd><p>Gets the video manager for the current emulation session.</p>
 </dd>
 </dl>
 </section>
-<section id="id9">
-<h3>Methods<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<section id="id11">
+<h3>Methods<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <dl>
 <dt>video:frame_update()</dt><dd><p>Updates emulated screens, reads host inputs, and updates video output.</p>
 </dd>
@@ -419,8 +450,8 @@ integers.</p>
 </dd>
 </dl>
 </section>
-<section id="id10">
-<h3>Properties<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="id12">
+<h3>Properties<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>video.speed_factor (read-only)</dt><dd><p>Configured emulation speed adjustment in per mille (i.e. the ratio to normal
 speed multiplied by 1,000).</p>
@@ -457,18 +488,18 @@ snapshots and video recordings.</p>
 </section>
 </section>
 <section id="sound-manager">
-<span id="luascript-ref-soundman"></span><h2><a class="toc-backref" href="#id30" role="doc-backlink">Sound manager</a><a class="headerlink" href="#sound-manager" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-soundman"></span><h2><a class="toc-backref" href="#id32" role="doc-backlink">Sound manager</a><a class="headerlink" href="#sound-manager" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">sound_manager</span></code> class, which manages the emulated sound stream
 graph and coordinates sound output.</p>
-<section id="id11">
-<h3>Instantiation<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="id13">
+<h3>Instantiation<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.machine.sound</dt><dd><p>Gets the sound manager for the current emulation session.</p>
 </dd>
 </dl>
 </section>
-<section id="id12">
-<h3>Methods<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<section id="id14">
+<h3>Methods<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>sound:start_recording([filename])</dt><dd><p>Starts recording to a WAV file.  Has no effect if currently recording.  If
 the file name is not supplied, uses the configured WAV file name (from
@@ -485,8 +516,8 @@ stereo channels are interleaved.</p>
 </dd>
 </dl>
 </section>
-<section id="id13">
-<h3>Properties<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<section id="id15">
+<h3>Properties<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>sound.muted (read-only)</dt><dd><p>A Boolean indicating whether sound output is muted for any reason.</p>
 </dd>
@@ -508,54 +539,30 @@ WAV file.</p>
 </section>
 </section>
 <section id="output-manager">
-<span id="luascript-ref-outputman"></span><h2><a class="toc-backref" href="#id31" role="doc-backlink">Output manager</a><a class="headerlink" href="#output-manager" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-outputman"></span><h2><a class="toc-backref" href="#id33" role="doc-backlink">Output manager</a><a class="headerlink" href="#output-manager" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">output_manager</span></code> class, providing access to system outputs that
 can be used for interactive artwork or consumed by external programs.</p>
-<section id="id14">
-<h3>Instantiation<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<section id="id16">
+<h3>Instantiation<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.machine.output</dt><dd><p>Gets the output manager for the current emulation session.</p>
 </dd>
 </dl>
 </section>
-<section id="id15">
-<h3>Methods<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
-<dl class="simple">
-<dt>output:set_value(name, val)</dt><dd><p>Sets the specified output value.  The value must be an integer.  The output
-will be created if it does not already exist.</p>
-</dd>
-<dt>output:set_indexed_value(prefix, index, val)</dt><dd><p>Appends the index (formatted as a decimal integer) to the prefix and sets
-the value of the corresponding output.  The value must be an integer.  The
-output will be created if it does not already exist.</p>
-</dd>
-<dt>output:get_value(name)</dt><dd><p>Returns the value of the specified output, or zero if it doesn’t exist.</p>
-</dd>
-<dt>output:get_indexed_value(prefix, index)</dt><dd><p>Appends the index (formatted as a decimal integer) to the prefix and returns
-the value of the corresponding output, or zero if it doesn’t exist.</p>
-</dd>
-<dt>output:name_to_id(name)</dt><dd><p>Gets the per-session unique integer ID for the specified output, or zero if
-it doesn’t exist.</p>
-</dd>
-<dt>output:id_to_name(id)</dt><dd><p>Gets the name for the output with the specified per-session unique ID, or
-<code class="docutils literal notranslate"><span class="pre">nil</span></code> if it doesn’t exist.  This method has O(n) complexity, so avoid
-calling it when performance is important.</p>
-</dd>
-</dl>
-</section>
 </section>
 <section id="parameters-manager">
-<span id="luascript-ref-paramman"></span><h2><a class="toc-backref" href="#id32" role="doc-backlink">Parameters manager</a><a class="headerlink" href="#parameters-manager" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-paramman"></span><h2><a class="toc-backref" href="#id34" role="doc-backlink">Parameters manager</a><a class="headerlink" href="#parameters-manager" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">parameters_manager</span></code> class, which provides a simple key-value
 store for metadata from system ROM definitions.</p>
-<section id="id16">
-<h3>Instantiation<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<section id="id17">
+<h3>Instantiation<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.machine.parameters</dt><dd><p>Gets the parameters manager for the current emulation session.</p>
 </dd>
 </dl>
 </section>
-<section id="id17">
-<h3>Methods<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h3>
+<section id="id18">
+<h3>Methods<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>parameters:lookup(tag)</dt><dd><p>Gets the value for the specified parameter if it is set, or an empty string
 if it is not set.</p>
@@ -567,18 +574,18 @@ specified parameter is already set.</p>
 </section>
 </section>
 <section id="ui-manager">
-<span id="luascript-ref-uiman"></span><h2><a class="toc-backref" href="#id33" role="doc-backlink">UI manager</a><a class="headerlink" href="#ui-manager" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-uiman"></span><h2><a class="toc-backref" href="#id35" role="doc-backlink">UI manager</a><a class="headerlink" href="#ui-manager" title="Link to this heading">¶</a></h2>
 <p>Wraps MAME’s <code class="docutils literal notranslate"><span class="pre">mame_ui_manager</span></code> class, which handles menus and other user
 interface functionality.</p>
-<section id="id18">
-<h3>Instantiation<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
+<section id="id19">
+<h3>Instantiation<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.ui</dt><dd><p>Gets the UI manager for the current session.</p>
 </dd>
 </dl>
 </section>
-<section id="id19">
-<h3>Methods<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h3>
+<section id="id20">
+<h3>Methods<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>ui:get_char_width(ch)</dt><dd><p>Gets the width of a Unicode character as a proportion of the width of the UI
 container in the current font at the configured UI line height.</p>
@@ -597,8 +604,8 @@ not supplied, it is assumed to be zero.</p>
 </dd>
 </dl>
 </section>
-<section id="id20">
-<h3>Properties<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h3>
+<section id="id21">
+<h3>Properties<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>ui.options (read-only)</dt><dd><p>The UI <span class="xref std std-ref">options</span> for the current session.</p>
 </dd>
@@ -623,10 +630,10 @@ settings should be displayed.</p>
 </section>
 </section>
 <section id="system-driver-metadata">
-<span id="luascript-ref-driver"></span><h2><a class="toc-backref" href="#id34" role="doc-backlink">System driver metadata</a><a class="headerlink" href="#system-driver-metadata" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-driver"></span><h2><a class="toc-backref" href="#id36" role="doc-backlink">System driver metadata</a><a class="headerlink" href="#system-driver-metadata" title="Link to this heading">¶</a></h2>
 <p>Provides some metadata for an emulated system.</p>
-<section id="id21">
-<h3>Instantiation<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h3>
+<section id="id22">
+<h3>Instantiation<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>emu.driver_find(name)</dt><dd><p>Gets the driver metadata for the system with the specified short name, or
 <code class="docutils literal notranslate"><span class="pre">nil</span></code> if no such system exists.</p>
@@ -635,8 +642,8 @@ settings should be displayed.</p>
 </dd>
 </dl>
 </section>
-<section id="id22">
-<h3>Properties<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h3>
+<section id="id23">
+<h3>Properties<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>driver.name (read-only)</dt><dd><p>The short name of the system, as used on the command line, in configuration
 files, and when searching for resources.</p>
@@ -689,18 +696,18 @@ functionality.</p>
 </section>
 </section>
 <section id="lua-plugin">
-<span id="luascript-ref-plugin"></span><h2><a class="toc-backref" href="#id35" role="doc-backlink">Lua plugin</a><a class="headerlink" href="#lua-plugin" title="Link to this heading">¶</a></h2>
+<span id="luascript-ref-plugin"></span><h2><a class="toc-backref" href="#id37" role="doc-backlink">Lua plugin</a><a class="headerlink" href="#lua-plugin" title="Link to this heading">¶</a></h2>
 <p>Provides a description of an available Lua plugin.</p>
-<section id="id23">
-<h3>Instantiation<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+<section id="id24">
+<h3>Instantiation<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>manager.plugins[name]</dt><dd><p>Gets the description of the Lua plugin with the specified name, or <code class="docutils literal notranslate"><span class="pre">nil</span></code>
 if no such plugin is available</p>
 </dd>
 </dl>
 </section>
-<section id="id24">
-<h3>Properties<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<section id="id25">
+<h3>Properties<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
 <dl class="simple">
 <dt>plugin.name (read-only)</dt><dd><p>The short name of the plugin, used in configuration and when accessing the
 plugin programmatically.</p>

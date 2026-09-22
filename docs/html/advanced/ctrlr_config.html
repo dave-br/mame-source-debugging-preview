@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controller Configuration Files &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>Controller Configuration Files &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -139,19 +139,19 @@ configuration files that MAME uses to save things like input settings and
 bookkeeping data (created in the folder specified using the
 <a class="reference internal" href="../commandline/commandline-all.html#mame-commandline-cfgdirectory"><span class="std std-ref">cfg_directory option</span></a>).  This example
 shows the overall structure of a controller configuration file:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version=&quot;1.0&quot;?&gt;</span>
-<span class="nt">&lt;mameconfig</span><span class="w"> </span><span class="na">version=</span><span class="s">&quot;10&quot;</span><span class="nt">&gt;</span>
-<span class="w">    </span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;default&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="cp">&lt;?xml version="1.0"?&gt;</span>
+<span class="nt">&lt;mameconfig</span><span class="w"> </span><span class="na">version=</span><span class="s">"10"</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"default"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="nt">&lt;input&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- settings affecting all emulated systems go here --&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/input&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/system&gt;</span>
-<span class="w">    </span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;neogeo&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"neogeo"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="nt">&lt;input&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- settings affecting neogeo and clones go here --&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/input&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/system&gt;</span>
-<span class="w">    </span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;intellec4.cpp&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"intellec4.cpp"</span><span class="nt">&gt;</span>
 <span class="w">        </span><span class="nt">&lt;input&gt;</span>
 <span class="w">            </span><span class="cm">&lt;!-- settings affecting all systems defined in intellec4.cpp go here --&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/input&gt;</span>
@@ -200,10 +200,10 @@ a <code class="docutils literal notranslate"><span class="pre">system</span></co
 MAME’s default input configuration.  For example, this substitutes keys on the
 numeric keypad for the cursor direction keys:</p>
 <div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;input&gt;</span>
-<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">&quot;KEYCODE_UP&quot;</span><span class="w"> </span><span class="na">newcode=</span><span class="s">&quot;KEYCODE_8PAD&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">&quot;KEYCODE_DOWN&quot;</span><span class="w"> </span><span class="na">newcode=</span><span class="s">&quot;KEYCODE_2PAD&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">&quot;KEYCODE_LEFT&quot;</span><span class="w"> </span><span class="na">newcode=</span><span class="s">&quot;KEYCODE_4PAD&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">&quot;KEYCODE_RIGHT&quot;</span><span class="w"> </span><span class="na">newcode=</span><span class="s">&quot;KEYCODE_6PAD&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">"KEYCODE_UP"</span><span class="w"> </span><span class="na">newcode=</span><span class="s">"KEYCODE_8PAD"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">"KEYCODE_DOWN"</span><span class="w"> </span><span class="na">newcode=</span><span class="s">"KEYCODE_2PAD"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">"KEYCODE_LEFT"</span><span class="w"> </span><span class="na">newcode=</span><span class="s">"KEYCODE_4PAD"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;remap</span><span class="w"> </span><span class="na">origcode=</span><span class="s">"KEYCODE_RIGHT"</span><span class="w"> </span><span class="na">newcode=</span><span class="s">"KEYCODE_6PAD"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="nt">&lt;/input&gt;</span>
 </pre></div>
 </div>
@@ -224,24 +224,24 @@ driver/device I/O port definitions (using the <code class="docutils literal notr
 <p>Use <code class="docutils literal notranslate"><span class="pre">port</span></code> elements with <code class="docutils literal notranslate"><span class="pre">type</span></code> attributes but without <code class="docutils literal notranslate"><span class="pre">tag</span></code> attributes to
 override the default control assignments for emulated inputs by type:</p>
 <div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;input&gt;</span>
-<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;UI_MENU&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>KEYCODE_TAB<span class="w"> </span>OR<span class="w"> </span>KEYCODE_1<span class="w"> </span>KEYCODE_5<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">"UI_MENU"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"standard"</span><span class="nt">&gt;</span>KEYCODE_TAB<span class="w"> </span>OR<span class="w"> </span>KEYCODE_1<span class="w"> </span>KEYCODE_5<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/port&gt;</span>
-<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;UI_CANCEL&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>KEYCODE_ESC<span class="w"> </span>OR<span class="w"> </span>KEYCODE_2<span class="w"> </span>KEYCODE_6<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">"UI_CANCEL"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"standard"</span><span class="nt">&gt;</span>KEYCODE_ESC<span class="w"> </span>OR<span class="w"> </span>KEYCODE_2<span class="w"> </span>KEYCODE_6<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/port&gt;</span>
 
-<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;P1_BUTTON1&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>KEYCODE_C<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON1<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">"P1_BUTTON1"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"standard"</span><span class="nt">&gt;</span>KEYCODE_C<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON1<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/port&gt;</span>
-<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;P1_BUTTON2&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>KEYCODE_LSHIFT<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON2<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">"P1_BUTTON2"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"standard"</span><span class="nt">&gt;</span>KEYCODE_LSHIFT<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON2<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/port&gt;</span>
-<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;P1_BUTTON3&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>KEYCODE_Z<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON3<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">"P1_BUTTON3"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"standard"</span><span class="nt">&gt;</span>KEYCODE_Z<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON3<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/port&gt;</span>
-<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;P1_BUTTON4&quot;</span><span class="nt">&gt;</span>
-<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;standard&quot;</span><span class="nt">&gt;</span>KEYCODE_X<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON4<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">    </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">type=</span><span class="s">"P1_BUTTON4"</span><span class="nt">&gt;</span>
+<span class="w">        </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"standard"</span><span class="nt">&gt;</span>KEYCODE_X<span class="w"> </span>OR<span class="w"> </span>JOYCODE_1_BUTTON4<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/port&gt;</span>
 <span class="nt">&lt;/input&gt;</span>
 </pre></div>
@@ -284,12 +284,12 @@ system configuration file (created in the folder specified using the
 <a class="reference internal" href="../commandline/commandline-all.html#mame-commandline-cfgdirectory"><span class="std std-ref">cfg_directory option</span></a>).  Note that these
 values are not guaranteed to be stable, and may change between MAME versions.</p>
 <p>Here’s an example that overrides defaults for 280-ZZZAP:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;280zzzap&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"280zzzap"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;input&gt;</span>
-<span class="w">        </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">tag=</span><span class="s">&quot;:IN0&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;P1_BUTTON2&quot;</span><span class="w"> </span><span class="na">mask=</span><span class="s">&quot;16&quot;</span><span class="w"> </span><span class="na">defvalue=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">toggle=</span><span class="s">&quot;no&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">tag=</span><span class="s">&quot;:IN1&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;P1_PADDLE&quot;</span><span class="w"> </span><span class="na">mask=</span><span class="s">&quot;255&quot;</span><span class="w"> </span><span class="na">defvalue=</span><span class="s">&quot;127&quot;</span><span class="nt">&gt;</span>
-<span class="w">            </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;increment&quot;</span><span class="nt">&gt;</span>KEYCODE_K<span class="nt">&lt;/newseq&gt;</span>
-<span class="w">            </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;decrement&quot;</span><span class="nt">&gt;</span>KEYCODE_J<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">        </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">tag=</span><span class="s">":IN0"</span><span class="w"> </span><span class="na">type=</span><span class="s">"P1_BUTTON2"</span><span class="w"> </span><span class="na">mask=</span><span class="s">"16"</span><span class="w"> </span><span class="na">defvalue=</span><span class="s">"0"</span><span class="w"> </span><span class="na">toggle=</span><span class="s">"no"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;port</span><span class="w"> </span><span class="na">tag=</span><span class="s">":IN1"</span><span class="w"> </span><span class="na">type=</span><span class="s">"P1_PADDLE"</span><span class="w"> </span><span class="na">mask=</span><span class="s">"255"</span><span class="w"> </span><span class="na">defvalue=</span><span class="s">"127"</span><span class="nt">&gt;</span>
+<span class="w">            </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"increment"</span><span class="nt">&gt;</span>KEYCODE_K<span class="nt">&lt;/newseq&gt;</span>
+<span class="w">            </span><span class="nt">&lt;newseq</span><span class="w"> </span><span class="na">type=</span><span class="s">"decrement"</span><span class="nt">&gt;</span>KEYCODE_J<span class="nt">&lt;/newseq&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/port&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/input&gt;</span>
 <span class="nt">&lt;/system&gt;</span>
@@ -308,12 +308,12 @@ expected.</p>
 <code class="docutils literal notranslate"><span class="pre">controller</span></code> attribute to the desired input device token (device type and
 number).</p>
 <p>Here’s an example numbering two light guns and two XInput game controllers:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;default&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"default"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;input&gt;</span>
-<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">&quot;VID_D209&amp;amp;PID_1601&quot;</span><span class="w"> </span><span class="na">controller=</span><span class="s">&quot;GUNCODE_1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">&quot;VID_D209&amp;amp;PID_1602&quot;</span><span class="w"> </span><span class="na">controller=</span><span class="s">&quot;GUNCODE_2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">&quot;XInput Player 1&quot;</span><span class="w"> </span><span class="na">controller=</span><span class="s">&quot;JOYCODE_1&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
-<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">&quot;XInput Player 2&quot;</span><span class="w"> </span><span class="na">controller=</span><span class="s">&quot;JOYCODE_2&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">"VID_D209&amp;amp;PID_1601"</span><span class="w"> </span><span class="na">controller=</span><span class="s">"GUNCODE_1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">"VID_D209&amp;amp;PID_1602"</span><span class="w"> </span><span class="na">controller=</span><span class="s">"GUNCODE_2"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">"XInput Player 1"</span><span class="w"> </span><span class="na">controller=</span><span class="s">"JOYCODE_1"</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;mapdevice</span><span class="w"> </span><span class="na">device=</span><span class="s">"XInput Player 2"</span><span class="w"> </span><span class="na">controller=</span><span class="s">"JOYCODE_2"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/input&gt;</span>
 <span class="nt">&lt;/system&gt;</span>
 </pre></div>
@@ -339,14 +339,14 @@ pointers will not be hidden.  If the value is <code class="docutils literal notr
 hidden, but layout views can still specify that inactive pointers should not be
 hidden.</p>
 <p>Here’s an example demonstrating the use of this feature:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;default&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"default"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;pointer_input&gt;</span>
-<span class="w">        </span><span class="nt">&lt;target</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">activity_timeout=</span><span class="s">&quot;1.5&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;target</span><span class="w"> </span><span class="na">index=</span><span class="s">"0"</span><span class="w"> </span><span class="na">activity_timeout=</span><span class="s">"1.5"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/pointer_input&gt;</span>
 <span class="nt">&lt;/system&gt;</span>
-<span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;intellec4.cpp&quot;</span><span class="nt">&gt;</span>
+<span class="nt">&lt;system</span><span class="w"> </span><span class="na">name=</span><span class="s">"intellec4.cpp"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;pointer_input&gt;</span>
-<span class="w">        </span><span class="nt">&lt;target</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="na">hide_inactive=</span><span class="s">&quot;0&quot;</span><span class="w"> </span><span class="nt">/&gt;</span>
+<span class="w">        </span><span class="nt">&lt;target</span><span class="w"> </span><span class="na">index=</span><span class="s">"0"</span><span class="w"> </span><span class="na">hide_inactive=</span><span class="s">"0"</span><span class="w"> </span><span class="nt">/&gt;</span>
 <span class="w">    </span><span class="nt">&lt;/pointer_input&gt;</span>
 <span class="nt">&lt;/system&gt;</span>
 </pre></div>

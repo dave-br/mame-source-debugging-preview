@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cheat Debugger Commands &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>Cheat Debugger Commands &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -126,7 +126,7 @@ insert a coin, and start a game, then break into the debugger.</p></li>
 values using the
 <a class="reference internal" href="#debugger-command-cheatinit"><span class="std std-ref">cheatinit command</span></a>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&gt;</span><span class="n">cheatinit</span> <span class="n">ub</span>
-<span class="mi">36928</span> <span class="n">cheat</span> <span class="n">locations</span> <span class="n">initialized</span> <span class="k">for</span> <span class="n">NEC</span> <span class="n">V30</span> <span class="s1">&#39;:maincpu&#39;</span> <span class="n">program</span> <span class="n">space</span>
+<span class="mi">36928</span> <span class="n">cheat</span> <span class="n">locations</span> <span class="n">initialized</span> <span class="k">for</span> <span class="n">NEC</span> <span class="n">V30</span> <span class="s1">':maincpu'</span> <span class="n">program</span> <span class="n">space</span>
 </pre></div>
 </div>
 </li>
@@ -154,8 +154,8 @@ the cheat candidate to a file:</p>
 </li>
 <li><p>The file now contains an XML fragment with cheat to set the candidate
 location to the initial value:</p>
-<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cheat</span><span class="w"> </span><span class="na">desc=</span><span class="s">&quot;Possibility 1: 00B85 (01)&quot;</span><span class="nt">&gt;</span>
-<span class="w">  </span><span class="nt">&lt;script</span><span class="w"> </span><span class="na">state=</span><span class="s">&quot;run&quot;</span><span class="nt">&gt;</span>
+<div class="highlight-XML notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cheat</span><span class="w"> </span><span class="na">desc=</span><span class="s">"Possibility 1: 00B85 (01)"</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;script</span><span class="w"> </span><span class="na">state=</span><span class="s">"run"</span><span class="nt">&gt;</span>
 <span class="w">    </span><span class="nt">&lt;action&gt;</span>:maincpu.pb@0x00B85=0x03<span class="nt">&lt;/action&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/script&gt;</span>
 <span class="nt">&lt;/cheat&gt;</span>

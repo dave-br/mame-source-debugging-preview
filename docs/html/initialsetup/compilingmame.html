@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Compiling MAME &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>Compiling MAME &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -217,6 +217,10 @@ sources in parallel:</p>
 </section>
 <section id="microsoft-windows">
 <span id="compiling-windows"></span><h2><a class="toc-backref" href="#id2" role="doc-backlink">Microsoft Windows</a><a class="headerlink" href="#microsoft-windows" title="Link to this heading">¶</a></h2>
+<p>The information here is very detailed, and assumes you’re aware of the options
+available and what they mean.  As an alternative, we also provide <a class="reference external" href="https://www.mamedev.org/tools/">a tutorial
+for compiling MAME on Windows</a> on our
+web site.</p>
 <p>MAME for Windows is built using the MSYS2 environment.  You will need a 64-bit
 version of Windows 10 1809 or later and a reasonably up-to-date MSYS2
 installation.  Building for 64-bit ARM (AArch64) requires a 64-bit ARM system
@@ -242,7 +246,6 @@ These instructions assume you have some familiarity with MSYS2 and the
 <li><p>Install the MSYS2 environment from  the <a class="reference external" href="https://www.msys2.org/">MSYS2 homepage</a>.</p></li>
 <li><p>Install packages necessary to build MAME.  At the very least, you’ll need
 <code class="docutils literal notranslate"><span class="pre">bash</span></code>, <code class="docutils literal notranslate"><span class="pre">git</span></code> and <code class="docutils literal notranslate"><span class="pre">make</span></code>.</p></li>
-<li><p>For debugging you may want to install <code class="docutils literal notranslate"><span class="pre">gdb</span></code>.</p></li>
 <li><p>To generate API documentation from source, you’ll need <code class="docutils literal notranslate"><span class="pre">doxygen</span></code>.</p></li>
 <li><p>If you plan to rebuild bgfx shaders and you want to rebuild the GLSL parser,
 you’ll need <code class="docutils literal notranslate"><span class="pre">bison</span></code>.</p></li>
@@ -259,6 +262,7 @@ building for.</p>
 and archiver), you’ll need <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-lld</span></code>,
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-llvm-tools</span></code>, <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-llvm</span></code> and
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-libc++</span></code>.</p></li>
+<li><p>For debugging, you may want to install <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-gdb</span></code>.</p></li>
 <li><p>To build against the portable SDL interfaces, you’ll need
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-SDL2</span></code> and <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-SDL2_ttf</span></code>.</p></li>
 <li><p>To build the Qt debugger, you’ll need <code class="docutils literal notranslate"><span class="pre">mingw-w64-ucrt-x86_64-qt6-base</span></code>.</p></li>
@@ -281,6 +285,7 @@ with the correct paths and environment variables.</p></li>
 and archiver), you’ll need <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-lld</span></code>,
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-llvm-tools</span></code>, <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-llvm</span></code> and
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-libc++</span></code>.</p></li>
+<li><p>For debugging, you may want to install <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-gdb</span></code>.</p></li>
 <li><p>To build against the portable SDL interfaces, you’ll need
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-SDL2</span></code> and <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-SDL2_ttf</span></code>.</p></li>
 <li><p>To build the Qt debugger, you’ll need <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-x86_64-qt6-base</span></code>.</p></li>
@@ -303,6 +308,7 @@ correct paths and environment variables.</p></li>
 and archiver), you’ll need <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-lld</span></code>,
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-llvm-tools</span></code>, <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-llvm</span></code> and
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-libc++</span></code>.</p></li>
+<li><p>For debugging, you may want to install <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-lldb</span></code>.</p></li>
 <li><p>To build against the portable SDL interfaces, you’ll need
 <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-SDL2</span></code> and <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-SDL2_ttf</span></code>.</p></li>
 <li><p>To build the Qt debugger, you’ll need <code class="docutils literal notranslate"><span class="pre">mingw-w64-clang-aarch64-qt6-base</span></code>.</p></li>
@@ -360,7 +366,7 @@ in a more Windows-like environment.  The MSYS2 tools are installed in
 directory).  MSYS2 tools work best in an MSYS2 terminal, while MinGW tools work
 best in a Microsoft command prompt.</p>
 <p>The most obvious symptom of this is that arrow keys don’t work in interactive
-programs if you run them in the wrong kind of terminal.  If you run MinGW gdb or
+programs if you run them in the wrong kind of terminal.  If you run MinGW GDB or
 python from an MSYS2 terminal window, command history won’t work and it may not
 be possible to interrupt an attached program with gdb.  Similarly it may be very
 difficult to edit using MSYS2 vim in a Microsoft command prompt window.</p>
@@ -368,9 +374,9 @@ difficult to edit using MSYS2 vim in a Microsoft command prompt window.</p>
 earlier in the <code class="docutils literal notranslate"><span class="pre">PATH</span></code> environment variable for the build environments.  If you
 want to use an interactive MSYS2 program from an MSYS2 shell, you may need to
 type the absolute path to avoid using the MinGW equivalent instead.</p>
-<p>MSYS2 gdb may have issues debugging MinGW programs like MAME.  You may get
-better results by installing the MinGW version of gdb and running it from a
-Microsoft command prompt window to debug MAME.</p>
+<p>MSYS2 GDB has issues debugging MinGW programs like MAME.  You will get better
+results by installing the MinGW version of GDB or LLDB and running it from a
+Windows Command Prompt window to debug MAME.</p>
 <p>GNU Make supports both POSIX-style shells (e.g. bash) and the Microsoft cmd.exe
 shell.  When using the cmd.exe shell, the <code class="docutils literal notranslate"><span class="pre">copy</span></code> command doesn’t provide a
 useful exit status, so file copy tasks can fail silently.  This may cause your
@@ -430,11 +436,11 @@ default, which may cause issues compiling MAME (see <a class="reference internal
 </section>
 <section id="apple-macos">
 <span id="compiling-macos"></span><h2><a class="toc-backref" href="#id9" role="doc-backlink">Apple macOS</a><a class="headerlink" href="#apple-macos" title="Link to this heading">¶</a></h2>
-<p>You’ll need a few prerequisites to get started.  Make sure you’re on macOS 11.0
-Big Sur or later.  You will need SDL 2 version 2.0.14 or later.  You’ll also
-need to install Python 3 – it’s currently included with the Xcode command line
-tools, but you can also install a stand-alone version or get it via the Homebrew
-package manager.</p>
+<p>You’ll need a few prerequisites to get started.  Make sure you’re on macOS 14.5
+“Sonoma” or later and Xcode 16.2 or later.  You will need SDL 2 version 2.0.14
+or later.  You’ll also need to install Python 3 – it’s currently included with
+the Xcode command line tools, but you can also install a stand-alone version or
+get it via the Homebrew package manager.</p>
 <ul class="simple">
 <li><p>Install <strong>Xcode</strong> from the Mac App Store or
 <a class="reference external" href="https://developer.apple.com/download/more/">ADC</a> (AppleID required).</p></li>
@@ -475,9 +481,14 @@ above in All Platforms.</p>
 </section>
 <section id="emscripten-javascript-and-html">
 <span id="compiling-emscripten"></span><h2><a class="toc-backref" href="#id10" role="doc-backlink">Emscripten Javascript and HTML</a><a class="headerlink" href="#emscripten-javascript-and-html" title="Link to this heading">¶</a></h2>
-<p>First, download and install Emscripten 3.1.35 or later by following the
+<p>First, download and install Emscripten 6.0.2 or later by following the
 instructions at the <a class="reference external" href="https://emscripten.org/docs/getting_started/downloads.html">official site</a>.</p>
-<p>Once Emscripten has been installed, it should be possible to compile MAME
+<p>Once Emscripten has been installed, use <strong>source emsdk_env.sh</strong> or <strong>emsdk_env.bat</strong>
+to set environment variables. Since MAME requires SDL libraries, prepare them with</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>embuilder<span class="w"> </span>build<span class="w"> </span>sdl3<span class="w"> </span>sdl3_ttf
+</pre></div>
+</div>
+<p>After dependencies are compiled, it should be possible to compile MAME
 out-of-the-box using Emscripten’s <strong>emmake</strong> tool. Because a full MAME
 compile is too large to load into a web browser at once, you will want to use
 the SOURCES parameter to compile only a subset of the project, e.g. (in the
@@ -495,10 +506,6 @@ commas) if this process misses something. e.g.</p>
 </div>
 <p>The value of the <strong>SUBTARGET</strong> parameter serves only to differentiate multiple
 builds and need not be set to any specific value.</p>
-<p>Emscripten supports compiling to WebAssembly with a JavaScript loader instead of
-all-JavaScript, and in later versions this is actually the default. To force
-WebAssembly on or off, add <strong>WEBASSEMBLY=1</strong> or <strong>WEBASSEMBLY=0</strong> to the make
-command line, respectively.</p>
 <p>Other make parameters can also be used, e.g. <strong>-j</strong> for multithreaded
 compilation as described earlier.</p>
 <p>When the compilation reaches the emcc phase, you may see a number of

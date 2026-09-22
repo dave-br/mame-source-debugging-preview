@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGFX vector CRT renderer &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="MAME and security concerns" href="../security.html" />
+    <link rel="prev" title="OSD audio support" href="osd_audio.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            MAME Documentation
+          </a>
+              <div class="version">
+                0.289
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../whatis.html">What is MAME</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../healthwarning.html">Health Warnings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../initialsetup/index.html">Getting MAME prepared</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usingmame/index.html">Basic MAME Usage and Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../commandline/index.html">MAME Command-line Usage and OS-Specific Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../plugins/index.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../advanced/index.html">Advanced configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../debugger/index.html">MAME Debugger</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../luascript/index.html">Lua Scripting Interface</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../tools/index.html">MAME External Tools</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/index.html">Contributing to MAME</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Technical Specifications</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="naming.html">MAME Naming Conventions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layout_files.html">MAME Layout Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="layout_script.html">MAME Layout Scripting</a></li>
+<li class="toctree-l2"><a class="reference internal" href="object_finders.html">Object Finders</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inputsystem.html">Input System</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_memory_interface.html">The device_memory_interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_rom_interface.html">The device_rom_interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_disasm_interface.html">The device_disasm_interface and the disassemblers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="device_sound_interface.html">The device_sound_interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="memory.html">Emulated system memory and address spaces management</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cpu_device.html">CPU devices</a></li>
+<li class="toctree-l2"><a class="reference internal" href="floppy.html">The new floppy subsystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nscsi.html">The new SCSI subsystem</a></li>
+<li class="toctree-l2"><a class="reference internal" href="m6502.html">The new 6502 family implementation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="uml_instructions.html">UML Instruction Reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="poly_manager.html">Software 3D Rendering in MAME</a></li>
+<li class="toctree-l2"><a class="reference internal" href="audio_effects.html">Audio effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="osd_audio.html">OSD audio support</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">BGFX vector CRT renderer</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../security.html">MAME and security concerns</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../license.html">The MAME License</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">MAME Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Technical Specifications</a></li>
+      <li class="breadcrumb-item active">BGFX vector CRT renderer</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="bgfx-vector-crt-renderer">
+<h1>BGFX vector CRT renderer<a class="headerlink" href="#bgfx-vector-crt-renderer" title="Link to this heading">¶</a></h1>
+<nav class="contents local" id="contents">
+<ul class="simple">
+<li><p><a class="reference internal" href="#purpose-and-status" id="id4">Purpose and status</a></p></li>
+<li><p><a class="reference internal" href="#source-map" id="id5">Source map</a></p></li>
+<li><p><a class="reference internal" href="#pipeline-overview" id="id6">Pipeline overview</a></p></li>
+<li><p><a class="reference internal" href="#integration-and-frame-ordering" id="id7">Integration and frame ordering</a></p></li>
+<li><p><a class="reference internal" href="#time-and-phosphor-persistence" id="id8">Time and phosphor persistence</a></p></li>
+<li><p><a class="reference internal" href="#cpu-instance-generation" id="id9">CPU instance generation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#approximate-scan-timing" id="id10">Approximate scan timing</a></p></li>
+<li><p><a class="reference internal" href="#beam-width-and-resolution-scaling" id="id11">Beam width and resolution scaling</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#beam-shaders" id="id12">Beam shaders</a></p>
+<ul>
+<li><p><a class="reference internal" href="#vertex-stage" id="id13">Vertex stage</a></p></li>
+<li><p><a class="reference internal" href="#intensity-dependent-profile" id="id14">Intensity-dependent profile</a></p></li>
+<li><p><a class="reference internal" href="#pixel-footprint-filtering" id="id15">Pixel-footprint filtering</a></p></li>
+<li><p><a class="reference internal" href="#scan-order-variation" id="id16">Scan-order variation</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#bloom" id="id17">Bloom</a></p></li>
+<li><p><a class="reference internal" href="#composite" id="id18">Composite</a></p></li>
+<li><p><a class="reference internal" href="#runtime-controls" id="id19">Runtime controls</a></p></li>
+<li><p><a class="reference internal" href="#performance-characteristics" id="id20">Performance characteristics</a></p>
+<ul>
+<li><p><a class="reference internal" href="#measured-4k-performance-and-vsync" id="id21">Measured 4K performance and VSync</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#screenshots" id="id22">Screenshots</a></p></li>
+<li><p><a class="reference internal" href="#building-and-validation" id="id23">Building and validation</a></p></li>
+<li><p><a class="reference internal" href="#current-limitations-and-future-work" id="id24">Current limitations and future work</a></p></li>
+</ul>
+</nav>
+<section id="purpose-and-status">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Purpose and status</a><a class="headerlink" href="#purpose-and-status" title="Link to this heading">¶</a></h2>
+<p>The BGFX vector CRT renderer is a GPU pipeline for MAME vector games.  It
+replaces direct, frame-oriented line drawing with a persistent HDR phosphor
+buffer, instanced Gaussian beam deposition, approximate scan-order timing,
+bloom, and tone-mapped composition.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">bgfx_vectorcrt</span></code> option is enabled by default; set it to <code class="docutils literal notranslate"><span class="pre">0</span></code> to disable
+it.  The renderer is used only with the BGFX video backend and when the
+primitive list contains a vector-buffer marker.  If its effects, geometry, or
+RGBA16F render targets cannot be created, BGFX falls back to normal vector line
+rendering.</p>
+</section>
+<section id="source-map">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Source map</a><a class="headerlink" href="#source-map" title="Link to this heading">¶</a></h2>
+<p>The implementation is split across these locations:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src/osd/modules/render/bgfx/vectorrenderer.cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">.h</span></code> manage render
+targets, instance generation, pass scheduling, emulation time, and sliders.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/osd/modules/render/drawbgfx.cpp</span></code> and <code class="docutils literal notranslate"><span class="pre">.h</span></code> integrate the renderer,
+intercept vector primitives, preserve draw ordering, and composite output.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">src/osd/modules/render/bgfx/shaders/chains/vector-crt/</span></code> contains shader
+source and varying definitions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bgfx/effects/vector-crt/</span></code> contains render state, uniforms, samplers, and
+shader program selection.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">bgfx/shaders/&lt;backend&gt;/chains/vector-crt/</span></code> contains compiled shaders for
+Direct3D 9, Direct3D 11, OpenGL ES, OpenGL, Metal, and SPIR-V.</p></li>
+</ul>
+</section>
+<section id="pipeline-overview">
+<h2><a class="toc-backref" href="#id6" role="doc-backlink">Pipeline overview</a><a class="headerlink" href="#pipeline-overview" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Ordered MAME vector primitives
+            |
+            v
+CPU instance buffer (one record per segment)
+            |
+            v
+Previous RGBA16F accumulation -- exponential decay --+
+                                                       |
+Instanced Gaussian beam deposition --------------------+
+            |
+            +----&gt; persistent full-resolution phosphor
+            |
+            v
+Half-resolution box downsample
+            |
+            v
+Two horizontal/vertical Gaussian blur iterations
+            |
+            v
+Phosphor + bloom -&gt; exposure -&gt; tone map -&gt; gamma -&gt; output
+</pre></div>
+</div>
+<p>The persistent accumulation is ping-ponged between two full-resolution
+RGBA16F targets.  Bloom uses two RGBA16F targets rounded up to half the output
+dimensions:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">bloom_width</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">width</span><span class="w">  </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">bloom_height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">height</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>RGBA16F is required because additive beam contributions must retain HDR energy
+across frames before tone mapping.</p>
+</section>
+<section id="integration-and-frame-ordering">
+<h2><a class="toc-backref" href="#id7" role="doc-backlink">Integration and frame ordering</a><a class="headerlink" href="#integration-and-frame-ordering" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">renderer_bgfx</span></code> creates <code class="docutils literal notranslate"><span class="pre">bgfx_vector_renderer</span></code> when <code class="docutils literal notranslate"><span class="pre">bgfx_vectorcrt</span></code> is
+enabled.  At the start of a frame, <code class="docutils literal notranslate"><span class="pre">prepare()</span></code> scans the primitive list:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">PRIMFLAG_VECTORBUF</span></code> identifies a vector screen and activates the renderer.</p></li>
+<li><p>Line primitives with <code class="docutils literal notranslate"><span class="pre">PRIMFLAG_VECTOR</span></code> are collected in display-list order.</p></li>
+</ul>
+<p>These vector lines are omitted from normal BGFX line batching.  The completed
+CRT image is composited where the vector-buffer marker occurs, preserving its
+order relative to artwork and other primitives.</p>
+<p>Each active frame performs the following operations:</p>
+<ol class="arabic simple">
+<li><p>Decay or clear the persistent phosphor target.</p></li>
+<li><p>Add all vector beam instances to the same target.</p></li>
+<li><p>Downsample the phosphor image into the first bloom target.</p></li>
+<li><p>Apply two iterations of horizontal and vertical bloom blur.</p></li>
+<li><p>Composite persistent phosphor and bloom into the configured BGFX view.</p></li>
+</ol>
+<p>Views use sequential mode because later passes consume textures written by
+earlier passes.</p>
+</section>
+<section id="time-and-phosphor-persistence">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Time and phosphor persistence</a><a class="headerlink" href="#time-and-phosphor-persistence" title="Link to this heading">¶</a></h2>
+<p>The renderer uses emulated time rather than wall-clock time:</p>
+<ul class="simple">
+<li><p>The first frame assumes 1/60 second.</p></li>
+<li><p>A repeated or effectively zero timestamp is ignored, preventing repeated
+excitation of the same display list while paused.</p></li>
+<li><p>Backward time after reset, state load, or rewind clears the accumulation.</p></li>
+<li><p>A forward interval is capped at 0.100 second to avoid extreme pass values.</p></li>
+</ul>
+<p>For frame interval <code class="docutils literal notranslate"><span class="pre">dt</span></code> and persistence time constant <code class="docutils literal notranslate"><span class="pre">tau</span></code>, the decay pass
+applies:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>decay = exp(-dt / max(tau, 0.001))
+I_next = I_previous * decay
+</pre></div>
+</div>
+<p>This is inter-frame phosphor decay.  Scan-order attenuation within newly drawn
+geometry uses a deliberately gentler lifetime described below.</p>
+</section>
+<section id="cpu-instance-generation">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">CPU instance generation</a><a class="headerlink" href="#cpu-instance-generation" title="Link to this heading">¶</a></h2>
+<p>Every vector segment becomes one 12-float instance:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">beam_instance</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">x0</span><span class="p">,</span><span class="w"> </span><span class="n">y0</span><span class="p">,</span><span class="w"> </span><span class="n">x1</span><span class="p">,</span><span class="w"> </span><span class="n">y1</span><span class="p">;</span><span class="w">       </span><span class="c1">// target-pixel endpoints</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">red</span><span class="p">,</span><span class="w"> </span><span class="n">green</span><span class="p">,</span><span class="w"> </span><span class="n">blue</span><span class="p">;</span><span class="w">      </span><span class="c1">// beam colour</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">sigma</span><span class="p">;</span><span class="w">                 </span><span class="c1">// Gaussian sigma in target pixels</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">duration</span><span class="p">;</span><span class="w">       </span><span class="c1">// normalised display-list scan interval</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">intensity</span><span class="p">;</span><span class="w">             </span><span class="c1">// primitive alpha</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">unused</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>The instance vectors seen by the vertex shader are:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>i_data0 = (x0, y0, x1, y1)
+i_data1 = (red, green, blue, sigma)
+i_data2 = (start, duration, intensity, unused)
+</pre></div>
+</div>
+<section id="approximate-scan-timing">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Approximate scan timing</a><a class="headerlink" href="#approximate-scan-timing" title="Link to this heading">¶</a></h3>
+<p>The implementation does not receive hardware beam timestamps.  It approximates
+constant deflection speed using accumulated segment length:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>length = max(endpoint_distance, max(primitive_width, 1 pixel))
+start = elapsed_length / total_length
+duration = length / total_length
+</pre></div>
+</div>
+<p>The width/one-pixel lower bound gives points and degenerate segments a non-zero
+dwell interval.  This preserves display-list order but does not account for
+blanked moves, hardware slew limits, or vector-generator timing.</p>
+</section>
+<section id="beam-width-and-resolution-scaling">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Beam width and resolution scaling</a><a class="headerlink" href="#beam-width-and-resolution-scaling" title="Link to this heading">¶</a></h3>
+<p>The CPU converts MAME line width to Gaussian sigma with an empirical profile
+calibration:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="k">constexpr</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">BEAM_SIGMA_SCALE</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.085f</span><span class="p">;</span>
+<span class="n">sigma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">primitive</span><span class="p">.</span><span class="n">width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">m_beam_width</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">BEAM_SIGMA_SCALE</span><span class="p">;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">0.085</span></code> is not a resolution scale or the standard Gaussian full-width at
+half-maximum conversion.  It was calibrated for the desired appearance.  If
+<code class="docutils literal notranslate"><span class="pre">primitive.width</span></code> were interpreted as Gaussian FWHM, the conversion would be
+<code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">=</span> <span class="pre">width</span> <span class="pre">/</span> <span class="pre">2.35482</span></code>.  That would produce a materially different profile
+and require retuning.</p>
+<p><code class="docutils literal notranslate"><span class="pre">primitive.width</span></code> is already in target pixels.  MAME constructs it in
+<code class="docutils literal notranslate"><span class="pre">render_target::add_container_primitives()</span></code> by multiplying normalised line
+width by the smaller target-space scale:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">prim</span><span class="o">-&gt;</span><span class="n">width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curitem</span><span class="p">.</span><span class="n">width</span><span class="p">()</span>
+<span class="w">        </span><span class="o">*</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">min</span><span class="p">(</span><span class="n">container_xform</span><span class="p">.</span><span class="n">xscale</span><span class="p">,</span><span class="w"> </span><span class="n">container_xform</span><span class="p">.</span><span class="n">yscale</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>For the same view and aspect ratio, <code class="docutils literal notranslate"><span class="pre">primitive.width</span></code> doubles from 1080p to
+2160p.  Beam width therefore scales with the rendered screen item, including
+layout and letterboxing.  Applying another <code class="docutils literal notranslate"><span class="pre">height</span> <span class="pre">/</span> <span class="pre">1080</span></code> factor to sigma
+would double-compensate.</p>
+<p>Bloom differs because its radius originates as a UI pixel value referenced to
+1080 lines, so it requires an explicit resolution scale.</p>
+</section>
+</section>
+<section id="beam-shaders">
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Beam shaders</a><a class="headerlink" href="#beam-shaders" title="Link to this heading">¶</a></h2>
+<section id="vertex-stage">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Vertex stage</a><a class="headerlink" href="#vertex-stage" title="Link to this heading">¶</a></h3>
+<p>The shared mesh is a six-vertex unit quad.  <code class="docutils literal notranslate"><span class="pre">vs_beam.sc</span></code> expands it around
+each segment in target-pixel space:</p>
+<ol class="arabic simple">
+<li><p>Compute segment direction, perpendicular normal, and length.</p></li>
+<li><p>Extend both endpoints by <code class="docutils literal notranslate"><span class="pre">max(6</span> <span class="pre">*</span> <span class="pre">sigma,</span> <span class="pre">1</span> <span class="pre">pixel)</span></code>.</p></li>
+<li><p>Emit the padded quad through a target-pixel orthographic projection.</p></li>
+<li><p>Pass beam-local <code class="docutils literal notranslate"><span class="pre">along</span></code> and <code class="docutils literal notranslate"><span class="pre">across</span></code> coordinates to the fragment shader.</p></li>
+</ol>
+<p>Six sigma contains the useful Gaussian tails.  Longitudinal padding provides
+pixels for round endpoint caps.  Zero-length segments use <code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">0)</span></code> as a
+stable fallback direction.</p>
+</section>
+<section id="intensity-dependent-profile">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Intensity-dependent profile</a><a class="headerlink" href="#intensity-dependent-profile" title="Link to this heading">¶</a></h3>
+<p>Intensity is primitive alpha.  Its response is compressed before it affects
+beam shape:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>intensityResponse = sqrt(clamp(intensity, 0, 1))
+coreSigma = baseSigma * mix(1.00, 1.12, intensityResponse)
+haloSigma = baseSigma * 3.5 * mix(1.00, 1.25, intensityResponse)
+haloStrength = haloControl * mix(0.6, 1.0, intensityResponse)
+</pre></div>
+</div>
+<p>The profile is a Gaussian core plus a wider, weaker halo.  Outside the segment
+endpoints, longitudinal and perpendicular distance are combined for round caps:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pastEndpoint = max(-along, along - beamLength, 0)
+distanceSquared = across^2 + pastEndpoint^2
+</pre></div>
+</div>
+</section>
+<section id="pixel-footprint-filtering">
+<h3><a class="toc-backref" href="#id15" role="doc-backlink">Pixel-footprint filtering</a><a class="headerlink" href="#pixel-footprint-filtering" title="Link to this heading">¶</a></h3>
+<p>Very narrow analytic Gaussians alias if sampled only at pixel centres.  The
+fragment shader approximates a pixel as a box filter.  For footprint
+<code class="docutils literal notranslate"><span class="pre">pixelAcross</span></code>, box variance is <code class="docutils literal notranslate"><span class="pre">pixelAcross^2</span> <span class="pre">/</span> <span class="pre">12</span></code> and is added to beam
+variance:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>filteredSigma = sqrt(sigma^2 + pixelVariance)
+</pre></div>
+</div>
+<p>The peak is multiplied by <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">/</span> <span class="pre">filteredSigma</span></code> so broadening does not
+create energy.  Core and halo are filtered independently.  This stabilises
+subpixel beams without imposing a fixed CPU sigma floor.</p>
+</section>
+<section id="scan-order-variation">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Scan-order variation</a><a class="headerlink" href="#scan-order-variation" title="Link to this heading">¶</a></h3>
+<p>For a fragment on the physical segment:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>segmentPosition = clamp(along / beamLength, 0, 1)
+arrival = clamp(start + duration * segmentPosition, 0, 1)
+age = frameInterval * (1 - arrival)
+</pre></div>
+</div>
+<p>A degenerate segment uses position 0.5.  Earlier vectors have greater age at
+presentation and are attenuated slightly more:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>scanPersistence = max(phosphorPersistence, frameInterval * 10)
+temporal = exp(-age / max(scanPersistence, 0.001))
+</pre></div>
+</div>
+<p>The ten-frame floor prevents short physical persistence from nearly erasing
+vectors at the beginning of the display list before presentation.  It keeps
+scan variation subtle; inter-frame decay still uses physical persistence.</p>
+<p>Final deposited HDR energy is:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>energy = colour * intensity * radialProfile * temporal * beamEnergyGain
+</pre></div>
+</div>
+<p>The beam effect uses additive blending into the current accumulation target.</p>
+</section>
+</section>
+<section id="bloom">
+<h2><a class="toc-backref" href="#id17" role="doc-backlink">Bloom</a><a class="headerlink" href="#bloom" title="Link to this heading">¶</a></h2>
+<p>The full-resolution phosphor image is reduced with a four-sample box filter.
+Bloom uses a separable nine-tap Gaussian kernel.  Each axis samples the centre
+texel and integer offsets from one through four texels in both directions.
+The fragment shader calculates weights from the uniform sigma and normalises
+them for unit DC gain.  Two complete horizontal/vertical iterations produce
+four blur draws per frame.</p>
+<p>Bloom radius is referenced to 1080 lines:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">bloom_scale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">clamp</span><span class="p">(</span><span class="n">output_height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">1080.0f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.25f</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">);</span>
+<span class="n">bloom_radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m_bloom_radius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">bloom_scale</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>This keeps bloom approximately constant as a fraction of screen height through
+2160p.  The clamp prevents extreme kernels outside that range.  The radius is
+converted from output pixels to bloom-texture texels independently for each
+axis:</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">sigma_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bloom_radius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">bloom_width</span><span class="w">  </span><span class="o">/</span><span class="w"> </span><span class="n">output_width</span><span class="p">;</span>
+<span class="n">sigma_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bloom_radius</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">bloom_height</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">output_height</span><span class="p">;</span>
+
+<span class="n">pass_scale</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sqrt</span><span class="p">(</span><span class="n">bloom_passes</span><span class="p">);</span>
+<span class="n">pass_sigma_x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sigma_x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pass_scale</span><span class="p">;</span>
+<span class="n">pass_sigma_y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sigma_y</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">pass_scale</span><span class="p">;</span>
+
+<span class="n">horizontal_u_blur</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bloom_width</span><span class="p">,</span><span class="w">  </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="n">pass_sigma_x</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="n">vertical_u_blur</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">bloom_height</span><span class="p">,</span><span class="w"> </span><span class="n">pass_sigma_y</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">u_blur.xy</span></code> is therefore exactly one bloom texel along the active axis, and
+<code class="docutils literal notranslate"><span class="pre">u_blur.z</span></code> is Gaussian sigma in bloom texels.  The fragment shader samples
+at integer multiples of that texel step.  Minification and magnification remain
+linearly filtered, but the kernel no longer relies on fractional bilinear tap
+positions.  Gaussian variances add across the repeated iterations, so dividing
+each pass's sigma by the square root of the pass count makes the combined blur
+match the radius requested by the slider.</p>
+<p>There is no brightness threshold.  All positive phosphor energy contributes,
+and <code class="docutils literal notranslate"><span class="pre">Vector</span> <span class="pre">bloom</span> <span class="pre">strength</span></code> controls bloom during composition.</p>
+</section>
+<section id="composite">
+<h2><a class="toc-backref" href="#id18" role="doc-backlink">Composite</a><a class="headerlink" href="#composite" title="Link to this heading">¶</a></h2>
+<p>The composite shader combines HDR sources and applies exposure:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>hdr = (phosphor + bloom * bloomStrength) * exposure
+</pre></div>
+</div>
+<p>It computes Rec. 709 luminance and applies exponential tone mapping to
+luminance rather than independently to RGB:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>L = dot(hdr, (0.2126, 0.7152, 0.0722))
+mappedL = 1 - exp(-L)
+mappedRGB = hdr * mappedL / L
+</pre></div>
+</div>
+<p>Scaling RGB by the luminance ratio retains the hue and saturation of bright
+vectors.  The result receives a <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">/</span> <span class="pre">2.2</span></code> gamma transform.  The shader
+supports edge vignette through <code class="docutils literal notranslate"><span class="pre">u_composite.w</span></code>, but C++ currently sets it to
+zero.  Additive composition lets the image occupy the vector screen's normal
+position in a view containing artwork.</p>
+</section>
+<section id="runtime-controls">
+<h2><a class="toc-backref" href="#id19" role="doc-backlink">Runtime controls</a><a class="headerlink" href="#runtime-controls" title="Link to this heading">¶</a></h2>
+<p>Sliders appear only while a vector screen is present.  Construction explicitly
+invokes each slider callback, so temporary zero-valued member initialisation
+cannot reach rendering.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Vector CRT controls</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 28.0%" />
+<col style="width: 18.0%" />
+<col style="width: 14.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Control</p></th>
+<th class="head"><p>Range</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Vector phosphor persistence</p></td>
+<td><p>1-100 ms</p></td>
+<td><p>2 ms</p></td>
+<td><p>Inter-frame exponential time constant</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector beam width</p></td>
+<td><p>0.30-4.00x</p></td>
+<td><p>0.75x</p></td>
+<td><p>Multiplier on MAME's target-scaled line width</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector beam intensity</p></td>
+<td><p>0.10-5.00x</p></td>
+<td><p>4.00x</p></td>
+<td><p>HDR energy deposited by each beam</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector beam halo</p></td>
+<td><p>0.00-1.00x</p></td>
+<td><p>0.04x</p></td>
+<td><p>Strength of the wide Gaussian component</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector bloom strength</p></td>
+<td><p>0.00-3.00x</p></td>
+<td><p>0.20x</p></td>
+<td><p>Bloom contribution during composition</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector bloom radius</p></td>
+<td><p>0.50-2.60 px at 1080p</p></td>
+<td><p>2.12</p></td>
+<td><p>Blur radius before resolution scaling</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector exposure</p></td>
+<td><p>0.10-4.00x</p></td>
+<td><p>0.78x</p></td>
+<td><p>Gain before tone mapping</p></td>
+</tr>
+</tbody>
+</table>
+<p>Core vector controls still affect primitive colour, intensity, and line width
+before this renderer receives them.</p>
+</section>
+<section id="performance-characteristics">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">Performance characteristics</a><a class="headerlink" href="#performance-characteristics" title="Link to this heading">¶</a></h2>
+<p>CPU work is linear in segment count: collect primitives, measure lengths, and
+fill transient instance buffers.  There is no CPU per-pixel rasterisation.</p>
+<p>GPU beam cost is proportional to padded quad area.  Bloom has one half-
+resolution downsample and four half-resolution blur passes.  Decay and
+composition are full-resolution.  Memory is dominated by two full-resolution
+and two half-resolution RGBA16F targets.</p>
+<p>Transient instance-buffer exhaustion is handled in batches.  Failure to
+allocate any instances logs a warning and stops beam submission for that frame.</p>
+<section id="measured-4k-performance-and-vsync">
+<h3><a class="toc-backref" href="#id21" role="doc-backlink">Measured 4K performance and VSync</a><a class="headerlink" href="#measured-4k-performance-and-vsync" title="Link to this heading">¶</a></h3>
+<p>A Star Wars test at 4K used this development machine:</p>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Benchmark host</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 76.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Specification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>System</p></td>
+<td><p>BESSTAR TECH LIMITED DMAF5 mini PC</p></td>
+</tr>
+<tr class="row-odd"><td><p>CPU</p></td>
+<td><p>AMD Ryzen 5 3550H, 4 cores and 8 logical processors; 2.10 GHz reported
+maximum clock</p></td>
+</tr>
+<tr class="row-even"><td><p>GPU</p></td>
+<td><p>Integrated AMD Radeon Vega 8 Graphics</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU driver</p></td>
+<td><p>31.0.12027.9001, dated 2023-03-30</p></td>
+</tr>
+<tr class="row-even"><td><p>Memory</p></td>
+<td><p>16 GB installed; approximately 15.7 GiB visible to Windows</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operating system</p></td>
+<td><p>Microsoft Windows 10 Home 64-bit, version/build 10.0.19045</p></td>
+</tr>
+<tr class="row-even"><td><p>Display mode</p></td>
+<td><p>3840 by 2160 at 60 Hz</p></td>
+</tr>
+</tbody>
+</table>
+<p>Windows reports a 256 MiB adapter-memory allocation for Vega 8, but the
+integrated GPU also uses shared system memory.  This is not total memory
+available to the renderer.</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">Star Wars 4K benchmark</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<colgroup>
+<col style="width: 70.0%" />
+<col style="width: 30.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mode</p></th>
+<th class="head"><p>Average speed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Vector CRT with normal <code class="docutils literal notranslate"><span class="pre">waitvsync</span></code></p></td>
+<td><p>94.85%</p></td>
+</tr>
+<tr class="row-odd"><td><p>Vector CRT with <code class="docutils literal notranslate"><span class="pre">-nowaitvsync</span></code></p></td>
+<td><p>100.00%</p></td>
+</tr>
+<tr class="row-even"><td><p>Vector CRT with <code class="docutils literal notranslate"><span class="pre">-nowaitvsync</span> <span class="pre">-nothrottle</span></code></p></td>
+<td><p>204.04%</p></td>
+</tr>
+</tbody>
+</table>
+<p>The standard renderer reached approximately 99.8% with normal <code class="docutils literal notranslate"><span class="pre">waitvsync</span></code> on
+the same machine.  The vector CRT renderer can sustain real-time 4K rendering
+in this test and has roughly twice-real-time raw throughput when synchronisation
+and throttling are disabled.  These results are not portable guarantees.</p>
+<p>The approximately 5% difference is related to synchronised presentation rather
+than inability to render the scene.  The 94.85% result does not indicate GPU
+saturation: disabling VSync restores 100%, and disabling throttling exposes
+substantial headroom.  The likely cause is an interaction between Star Wars'
+native update rate, MAME throttling, presentation timing, and VSync.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">-nowaitvsync</span> <span class="pre">-nothrottle</span></code> to compare raw throughput.  Test normal
+synchronised operation separately for user-visible frame pacing.  Both matter:
+fewer bloom passes may reduce latency, power, and utilisation without being
+required for real time, while default-on behaviour must account for users who
+observe sub-100% speed with normal <code class="docutils literal notranslate"><span class="pre">waitvsync</span></code>.</p>
+</section>
+</section>
+<section id="screenshots">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">Screenshots</a><a class="headerlink" href="#screenshots" title="Link to this heading">¶</a></h2>
+<p>Asteroids (monochrome vector display)</p>
+<a class="reference internal image-reference" href="../_images/vectorcrt_asteroids.png"><img alt="Asteroids rendered with the BGFX vector CRT renderer" src="../_images/vectorcrt_asteroids.png" style="width: 700px;" />
+</a>
+<p>Tempest (colour vector display)</p>
+<a class="reference internal image-reference" href="../_images/vectorcrt_tempest.png"><img alt="Tempest rendered with the BGFX vector CRT renderer" src="../_images/vectorcrt_tempest.png" style="width: 700px;" />
+</a>
+</section>
+<section id="building-and-validation">
+<h2><a class="toc-backref" href="#id23" role="doc-backlink">Building and validation</a><a class="headerlink" href="#building-and-validation" title="Link to this heading">¶</a></h2>
+<p>After changing a vector CRT shader, rebuild every supported backend with:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>make<span class="w"> </span>shaders<span class="w"> </span><span class="nv">CHAIN</span><span class="o">=</span>vector-crt
+</pre></div>
+</div>
+<p>Expected binary changes appear below
+<code class="docutils literal notranslate"><span class="pre">bgfx/shaders/{dx9,dx11,essl,glsl,metal,spirv}/chains/vector-crt/</span></code>.</p>
+<p>Useful validation systems include Asteroids, Battlezone, Tempest, and Star
+Wars.  Check at minimum:</p>
+<ul class="simple">
+<li><p>Thin diagonal, horizontal, and vertical vectors for aliasing and equal energy.</p></li>
+<li><p>Points and short segments for stable round caps and non-zero scan duration.</p></li>
+<li><p>Bright text for excessive core swelling or halo.</p></li>
+<li><p>Early and late display-list geometry for subtle scan-order variation.</p></li>
+<li><p>Pause, reset, state load, rewind, and large emulation-time steps.</p></li>
+<li><p>1080p and 2160p output for proportional beam width and bloom radius.</p></li>
+<li><p>Views with artwork for correct screen scaling and composite order.</p></li>
+</ul>
+</section>
+<section id="current-limitations-and-future-work">
+<h2><a class="toc-backref" href="#id24" role="doc-backlink">Current limitations and future work</a><a class="headerlink" href="#current-limitations-and-future-work" title="Link to this heading">¶</a></h2>
+<p>Potential improvements include:</p>
+<ul class="simple">
+<li><p>Hardware-derived timestamps, blanked-move timing, and dwell time.</p></li>
+<li><p>Independent RGB decay constants and measured phosphor spectra.</p></li>
+<li><p>Deflection-amplifier slew limits, endpoint ringing, overshoot, and jitter.</p></li>
+<li><p>Position-dependent focus or convergence.</p></li>
+<li><p>Measured beam and optical point-spread functions.</p></li>
+<li><p>HDR-native output and display-aware calibration.</p></li>
+<li><p>Multi-monitor vector timing and resource ownership.</p></li>
+</ul>
+<p>These extensions should preserve the architecture: the CPU uploads ordered
+metadata while beam rasterisation, persistence, bloom, and display mapping
+remain GPU operations.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="osd_audio.html" class="btn btn-neutral float-left" title="OSD audio support" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../security.html" class="btn btn-neutral float-right" title="MAME and security concerns" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 1997-2026, MAMEdev and contributors.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

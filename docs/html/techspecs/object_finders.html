@@ -4,8 +4,8 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Object Finders &mdash; MAME Documentation 0.288 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
+  <title>Object Finders &mdash; MAME Documentation 0.289 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
 
   
@@ -13,9 +13,9 @@
     <script src="../_static/js/html5shiv.min.js"></script>
   <![endif]-->
   
-        <script src="../_static/documentation_options.js?v=cb86531f"></script>
-        <script src="../_static/doctools.js?v=9bcbadda"></script>
-        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/documentation_options.js?v=6ffed706"></script>
+        <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+        <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -35,7 +35,7 @@
             MAME Documentation
           </a>
               <div class="version">
-                0.288
+                0.289
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
@@ -76,6 +76,7 @@
 <li class="toctree-l2"><a class="reference internal" href="poly_manager.html">Software 3D Rendering in MAME</a></li>
 <li class="toctree-l2"><a class="reference internal" href="audio_effects.html">Audio effects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="osd_audio.html">OSD audio support</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bgfx_vector_crt.html">BGFX vector CRT renderer</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../security.html">MAME and security concerns</a></li>
@@ -223,10 +224,10 @@ port, and an 8-bit memory region.</p>
 <div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="n">a2bus_parprn_device</span><span class="o">::</span><span class="n">a2bus_parprn_device</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">device_t</span><span class="w"> </span><span class="o">*</span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">u32</span><span class="w"> </span><span class="n">clock</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">    </span><span class="n">device_t</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">A2BUS_PARPRN</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">clock</span><span class="p">),</span>
 <span class="w">    </span><span class="n">device_a2bus_card_interface</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">),</span>
-<span class="w">    </span><span class="n">m_printer_conn</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;prn&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="n">m_printer_out</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;prn_out&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="n">m_input_config</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;CFG&quot;</span><span class="p">),</span>
-<span class="w">    </span><span class="n">m_prom</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;prom&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">m_printer_conn</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"prn"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">m_printer_out</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"prn_out"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">m_input_config</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"CFG"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">m_prom</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"prom"</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="p">}</span>
 </pre></div>
@@ -244,26 +245,26 @@ definition, respectively:</p>
 <div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="k">namespace</span><span class="w"> </span><span class="p">{</span>
 
 <span class="n">ROM_START</span><span class="p">(</span><span class="n">parprn</span><span class="p">)</span>
-<span class="w">    </span><span class="n">ROM_REGION</span><span class="p">(</span><span class="mh">0x100</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;prom&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="w">    </span><span class="n">ROM_LOAD</span><span class="p">(</span><span class="w"> </span><span class="s">&quot;prom.b4&quot;</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0000</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0100</span><span class="p">,</span><span class="w"> </span><span class="n">BAD_DUMP</span><span class="w"> </span><span class="n">CRC</span><span class="p">(</span><span class="mo">00</span><span class="n">b742ca</span><span class="p">)</span><span class="w"> </span><span class="n">SHA1</span><span class="p">(</span><span class="n">c67888354aa013f9cb882eeeed924e292734e717</span><span class="p">)</span><span class="w"> </span><span class="p">)</span>
+<span class="w">    </span><span class="n">ROM_REGION</span><span class="p">(</span><span class="mh">0x100</span><span class="p">,</span><span class="w"> </span><span class="s">"prom"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="n">ROM_LOAD</span><span class="p">(</span><span class="w"> </span><span class="s">"prom.b4"</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0000</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0100</span><span class="p">,</span><span class="w"> </span><span class="n">BAD_DUMP</span><span class="w"> </span><span class="n">CRC</span><span class="p">(</span><span class="mo">00</span><span class="n">b742ca</span><span class="p">)</span><span class="w"> </span><span class="n">SHA1</span><span class="p">(</span><span class="n">c67888354aa013f9cb882eeeed924e292734e717</span><span class="p">)</span><span class="w"> </span><span class="p">)</span>
 <span class="n">ROM_END</span>
 
 <span class="n">INPUT_PORTS_START</span><span class="p">(</span><span class="n">parprn</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_START</span><span class="p">(</span><span class="s">&quot;CFG&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Acknowledge latching edge&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Falling (/Y-B)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Rising (Y-B)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Printer ready&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Always (S5-C-D)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Acknowledge latch (Z-C-D)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ACK (Y-C-D)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/ACK (/Y-C-D)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Strobe polarity&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Negative (S5-A-/X, GND-X)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Positive (S5-X, GND-A-/X)&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Character width&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;7-bit&quot;</span><span class="p">)</span>
-<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;8-bit&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_START</span><span class="p">(</span><span class="s">"CFG"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">"Acknowledge latching edge"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">"Falling (/Y-B)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="s">"Rising (Y-B)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="s">"Printer ready"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">"Always (S5-C-D)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x02</span><span class="p">,</span><span class="w"> </span><span class="s">"Acknowledge latch (Z-C-D)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="s">"ACK (Y-C-D)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="s">"/ACK (/Y-C-D)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">"Strobe polarity"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">"Negative (S5-A-/X, GND-X)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x08</span><span class="p">,</span><span class="w"> </span><span class="s">"Positive (S5-X, GND-A-/X)"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFNAME</span><span class="p">(</span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="s">"Character width"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="s">"7-bit"</span><span class="p">)</span>
+<span class="w">    </span><span class="n">PORT_CONFSETTING</span><span class="p">(</span><span class="w">   </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="s">"8-bit"</span><span class="p">)</span>
 <span class="n">INPUT_PORTS_END</span>
 
 <span class="p">}</span><span class="w"> </span><span class="c1">// anonymous namespace</span>
@@ -273,7 +274,7 @@ definition, respectively:</p>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ROM_NAME</span><span class="p">(</span><span class="n">parprn</span><span class="p">);</span>
 <span class="p">}</span>
 
-<span class="n">ioport_constructor</span><span class="w"> </span><span class="n">a2bus_parprn_device</span><span class="o">::</span><span class="n">device_input_ports</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<span class="n">ioport_constructor</span><span class="w"> </span><span class="nf">a2bus_parprn_device::device_input_ports</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">INPUT_PORTS_NAME</span><span class="p">(</span><span class="n">parprn</span><span class="p">);</span>
 <span class="p">}</span>
@@ -285,7 +286,7 @@ finders on construction.</p>
 function:</p>
 <div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">a2bus_parprn_device::device_add_mconfig</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="o">&amp;</span><span class="n">config</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="w">    </span><span class="n">CENTRONICS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">m_printer_conn</span><span class="p">,</span><span class="w"> </span><span class="n">centronics_devices</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;printer&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">CENTRONICS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">m_printer_conn</span><span class="p">,</span><span class="w"> </span><span class="n">centronics_devices</span><span class="p">,</span><span class="w"> </span><span class="s">"printer"</span><span class="p">);</span>
 <span class="w">    </span><span class="n">m_printer_conn</span><span class="o">-&gt;</span><span class="n">ack_handler</span><span class="p">().</span><span class="n">set</span><span class="p">(</span><span class="n">FUNC</span><span class="p">(</span><span class="n">a2bus_parprn_device</span><span class="o">::</span><span class="n">ack_w</span><span class="p">));</span>
 
 <span class="w">    </span><span class="n">OUTPUT_LATCH</span><span class="p">(</span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">m_printer_out</span><span class="p">);</span>
@@ -391,11 +392,11 @@ with <code class="docutils literal notranslate"><span class="pre">*this</span></
 standard constructor and then calls the configuration member functions.  It’s
 purely for convenience.</p>
 <p>When we want to instantiate this device and hook it up, we do this:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SPARCV7</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_maincpu</span><span class="p">,</span> <span class="mi">20</span><span class="s1">&#39;000&#39;</span><span class="mi">000</span><span class="p">);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SPARCV7</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_maincpu</span><span class="p">,</span> <span class="mi">20</span><span class="s1">'000'</span><span class="mi">000</span><span class="p">);</span>
 
 <span class="n">ADDRESS_MAP_BANK</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_type1space</span><span class="p">);</span>
 
-<span class="n">SBUS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_sbus</span><span class="p">,</span> <span class="mi">20</span><span class="s1">&#39;000&#39;</span><span class="mi">000</span><span class="p">);</span>
+<span class="n">SBUS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_sbus</span><span class="p">,</span> <span class="mi">20</span><span class="s1">'000'</span><span class="mi">000</span><span class="p">);</span>
 <span class="n">m_sbus</span><span class="o">-&gt;</span><span class="n">set_cpu</span><span class="p">(</span><span class="n">m_maincpu</span><span class="p">);</span>
 <span class="n">m_sbus</span><span class="o">-&gt;</span><span class="n">set_type1space</span><span class="p">(</span><span class="n">m_type1space</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </pre></div>
@@ -404,14 +405,14 @@ purely for convenience.</p>
 devices, and to configure the SBus device.</p>
 <p>Note that we could also use literal C strings to configure the SBus device, at
 the cost of needing to update the tags in multiple places if they change:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SBUS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_sbus</span><span class="p">,</span> <span class="mi">20</span><span class="s1">&#39;000&#39;</span><span class="mi">000</span><span class="p">);</span>
-<span class="n">m_sbus</span><span class="o">-&gt;</span><span class="n">set_cpu</span><span class="p">(</span><span class="s2">&quot;maincpu&quot;</span><span class="p">);</span>
-<span class="n">m_sbus</span><span class="o">-&gt;</span><span class="n">set_type1space</span><span class="p">(</span><span class="s2">&quot;type1&quot;</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SBUS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_sbus</span><span class="p">,</span> <span class="mi">20</span><span class="s1">'000'</span><span class="mi">000</span><span class="p">);</span>
+<span class="n">m_sbus</span><span class="o">-&gt;</span><span class="n">set_cpu</span><span class="p">(</span><span class="s2">"maincpu"</span><span class="p">);</span>
+<span class="n">m_sbus</span><span class="o">-&gt;</span><span class="n">set_type1space</span><span class="p">(</span><span class="s2">"type1"</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
 <p>If we want to use the convenience constructor, we just supply additional
 arguments when instantiating the device:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SBUS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_sbus</span><span class="p">,</span> <span class="mi">20</span><span class="s1">&#39;000&#39;</span><span class="mi">000</span><span class="p">,</span> <span class="n">m_maincpu</span><span class="p">,</span> <span class="n">m_type1space</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SBUS</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">m_sbus</span><span class="p">,</span> <span class="mi">20</span><span class="s1">'000'</span><span class="mi">000</span><span class="p">,</span> <span class="n">m_maincpu</span><span class="p">,</span> <span class="n">m_type1space</span><span class="p">,</span> <span class="mi">0</span><span class="p">);</span>
 </pre></div>
 </div>
 </section>
@@ -480,7 +481,7 @@ finder array types are provided.  The object finder array type names have
 <span class="w">    </span><span class="n">keyboard_base</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">device_t</span><span class="w"> </span><span class="o">*</span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">u32</span><span class="w"> </span><span class="n">clock</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">device_t</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">clock</span><span class="p">),</span>
 <span class="w">        </span><span class="n">device_mac_keyboard_interface</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="k">this</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_rows</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ROW%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_rows</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"ROW%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -514,8 +515,8 @@ indices.  It’s common to use one-based indexing like this:</p>
 <span class="k">protected</span><span class="o">:</span>
 <span class="w">    </span><span class="n">dooyong_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">driver_device</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_bg</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;bg%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_fg</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;fg%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_bg</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"bg%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_fg</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"fg%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">1U</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -534,7 +535,7 @@ into the object finder arrays are still zero-based like any other C array.</p>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">eurit_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">driver_device</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_keys</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;KEY%c&quot;</span><span class="p">,</span><span class="w"> </span><span class="sc">&#39;A&#39;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_keys</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"KEY%c"</span><span class="p">,</span><span class="w"> </span><span class="sc">'A'</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -552,7 +553,7 @@ brace-enclosed initialiser list of tags:</p>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">seabattl_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">driver_device</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_digits</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;sc_thousand&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sc_hundred&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sc_half&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;sc_unity&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;tm_half&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;tm_unity&quot;</span><span class="w"> </span><span class="p">})</span>
+<span class="w">        </span><span class="n">m_digits</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"sc_thousand"</span><span class="p">,</span><span class="w"> </span><span class="s">"sc_hundred"</span><span class="p">,</span><span class="w"> </span><span class="s">"sc_half"</span><span class="p">,</span><span class="w"> </span><span class="s">"sc_unity"</span><span class="p">,</span><span class="w"> </span><span class="s">"tm_half"</span><span class="p">,</span><span class="w"> </span><span class="s">"tm_unity"</span><span class="w"> </span><span class="p">})</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -569,7 +570,7 @@ for all elements of the array):</p>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">dreamwld_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">driver_device</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_vram</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;vram_%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2000U</span><span class="p">,</span><span class="w"> </span><span class="n">ENDIANNESS_BIG</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_vram</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"vram_%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2000U</span><span class="p">,</span><span class="w"> </span><span class="n">ENDIANNESS_BIG</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -599,13 +600,13 @@ object finder to access it.  We’ll use the Sega X-board device as an example:<
 <span class="k">protected</span><span class="o">:</span>
 <span class="w">    </span><span class="n">segaxbd_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">device_t</span><span class="w"> </span><span class="o">*</span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">u32</span><span class="w"> </span><span class="n">clock</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">device_t</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">clock</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_soundcpu</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;soundcpu&quot;</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_soundcpu2</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;soundcpu2&quot;</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_segaic16vid</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;segaic16vid&quot;</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_soundcpu</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"soundcpu"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_soundcpu2</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"soundcpu2"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_segaic16vid</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"segaic16vid"</span><span class="p">),</span>
 <span class="w">        </span><span class="n">m_pc_0</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
 <span class="w">        </span><span class="n">m_lastsurv_mux</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_adc_ports</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ADC%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_mux_ports</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;MUX%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_adc_ports</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"ADC%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_mux_ports</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"MUX%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -741,7 +742,7 @@ numbers (<code class="docutils literal notranslate"><span class="pre">finder_bas
 <span class="w">    </span><span class="n">m_exp_base</span><span class="p">(</span><span class="mi">0U</span><span class="p">),</span>
 <span class="w">    </span><span class="n">m_chip_base</span><span class="p">(</span><span class="mi">0U</span><span class="p">),</span>
 <span class="w">    </span><span class="n">m_rom_base</span><span class="p">(</span><span class="mi">0U</span><span class="p">),</span>
-<span class="w">    </span><span class="n">m_cart</span><span class="p">(</span><span class="k">nullptr</span><span class="p">)</span>
+<span class="w">    </span><span class="n">m_cart</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="p">}</span>
 </pre></div>
@@ -751,13 +752,13 @@ have been configured but aren’t present:</p>
 <div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">vboy_cart_slot_device::device_start</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">m_exp_space</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">((</span><span class="n">m_exp_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">finder_base</span><span class="o">::</span><span class="n">DUMMY_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">m_exp_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)))</span>
-<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">emu_fatalerror</span><span class="p">(</span><span class="s">&quot;%s: Address space %d of device %s not found (EXP)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">(),</span><span class="w"> </span><span class="n">m_exp_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">(),</span><span class="w"> </span><span class="n">m_exp_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">());</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">emu_fatalerror</span><span class="p">(</span><span class="s">"%s: Address space %d of device %s not found (EXP)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">(),</span><span class="w"> </span><span class="n">m_exp_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">(),</span><span class="w"> </span><span class="n">m_exp_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">());</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">m_chip_space</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">((</span><span class="n">m_chip_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">finder_base</span><span class="o">::</span><span class="n">DUMMY_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">m_chip_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)))</span>
-<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">emu_fatalerror</span><span class="p">(</span><span class="s">&quot;%s: Address space %d of device %s not found (CHIP)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">(),</span><span class="w"> </span><span class="n">m_chip_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">(),</span><span class="w"> </span><span class="n">m_chip_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">());</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">emu_fatalerror</span><span class="p">(</span><span class="s">"%s: Address space %d of device %s not found (CHIP)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">(),</span><span class="w"> </span><span class="n">m_chip_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">(),</span><span class="w"> </span><span class="n">m_chip_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">());</span>
 
 <span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">m_rom_space</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">((</span><span class="n">m_rom_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">finder_base</span><span class="o">::</span><span class="n">DUMMY_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">(</span><span class="n">m_rom_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)))</span>
-<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">emu_fatalerror</span><span class="p">(</span><span class="s">&quot;%s: Address space %d of device %s not found (ROM)</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">(),</span><span class="w"> </span><span class="n">m_rom_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">(),</span><span class="w"> </span><span class="n">m_rom_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">());</span>
+<span class="w">        </span><span class="k">throw</span><span class="w"> </span><span class="n">emu_fatalerror</span><span class="p">(</span><span class="s">"%s: Address space %d of device %s not found (ROM)</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">(),</span><span class="w"> </span><span class="n">m_rom_space</span><span class="p">.</span><span class="n">spacenum</span><span class="p">(),</span><span class="w"> </span><span class="n">m_rom_space</span><span class="p">.</span><span class="n">finder_tag</span><span class="p">());</span>
 
 <span class="w">    </span><span class="n">m_cart</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_card_device</span><span class="p">();</span>
 <span class="p">}</span>
@@ -837,8 +838,8 @@ space.</p>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">qvt70_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">driver_device</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_rombank</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;rom&quot;</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_rambank</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;ram%d&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_rombank</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"rom"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_rambank</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"ram%d"</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">),</span>
 <span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
 
 <span class="k">private</span><span class="o">:</span>
@@ -866,7 +867,7 @@ space.</p>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">vegaeo_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">eolith_state</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_qs1000_bank</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;qs1000_bank&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_qs1000_bank</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"qs1000_bank"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">    </span><span class="p">}</span>
 
@@ -880,7 +881,7 @@ space.</p>
 <span class="p">{</span>
 <span class="w">    </span><span class="c1">// Set up the QS1000 program ROM banking, taking care not to overlap the internal RAM</span>
 <span class="w">    </span><span class="n">m_qs1000</span><span class="o">-&gt;</span><span class="n">cpu</span><span class="p">().</span><span class="n">space</span><span class="p">(</span><span class="n">AS_IO</span><span class="p">).</span><span class="n">install_read_bank</span><span class="p">(</span><span class="mh">0x0100</span><span class="p">,</span><span class="w"> </span><span class="mh">0xffff</span><span class="p">,</span><span class="w"> </span><span class="n">m_qs1000_bank</span><span class="p">);</span>
-<span class="w">    </span><span class="n">m_qs1000_bank</span><span class="o">-&gt;</span><span class="n">configure_entries</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">memregion</span><span class="p">(</span><span class="s">&quot;qs1000:cpu&quot;</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">base</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x100</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10000</span><span class="p">);</span>
+<span class="w">    </span><span class="n">m_qs1000_bank</span><span class="o">-&gt;</span><span class="n">configure_entries</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">memregion</span><span class="p">(</span><span class="s">"qs1000:cpu"</span><span class="p">)</span><span class="o">-&gt;</span><span class="n">base</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mh">0x100</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10000</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">init_speedup</span><span class="p">();</span>
 <span class="p">}</span>
@@ -976,11 +977,7 @@ they’re used in a similar way.  There are a number of important differences to
 be aware of:</p>
 <ul class="simple">
 <li><p>Output finders always create outputs if they do not exist.</p></li>
-<li><p>Output finders must be manually resolved, they are not automatically resolved.</p></li>
-<li><p>Output finders cannot have their target changed after construction.</p></li>
 <li><p>Output finders are array-like, and support an arbitrary number of dimensions.</p></li>
-<li><p>Output names are global, the base device has no influence.  (This will change
-in the future.)</p></li>
 </ul>
 <p>Output finders take a variable number of template arguments corresponding to the
 number of array dimensions you want.  Let’s look at an example that uses zero-,
@@ -990,10 +987,10 @@ one- and two-dimensional output finders:</p>
 <span class="k">public</span><span class="o">:</span>
 <span class="w">    </span><span class="n">mmd2_state</span><span class="p">(</span><span class="n">machine_config</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">&amp;</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">device_type</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">*</span><span class="n">tag</span><span class="p">)</span><span class="w"> </span><span class="o">:</span>
 <span class="w">        </span><span class="n">driver_device</span><span class="p">(</span><span class="n">mconfig</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_digits</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;digit%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_p</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;p%u_%u&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_led_halt</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;led_halt&quot;</span><span class="p">),</span>
-<span class="w">        </span><span class="n">m_led_hold</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;led_hold&quot;</span><span class="p">)</span>
+<span class="w">        </span><span class="n">m_digits</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"digit%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_p</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"p%u_%u"</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">,</span><span class="w"> </span><span class="mi">0U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_led_halt</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"led_halt"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">m_led_hold</span><span class="p">(</span><span class="o">*</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="s">"led_hold"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="p">}</span>
 
 <span class="k">protected</span><span class="o">:</span>
@@ -1026,20 +1023,19 @@ zero.  The one-dimensional output finder <code class="docutils literal notransla
 finder <code class="docutils literal notranslate"><span class="pre">m_p</span></code> will find the outputs <code class="docutils literal notranslate"><span class="pre">p0_0</span></code>, <code class="docutils literal notranslate"><span class="pre">p0_1</span></code>, … <code class="docutils literal notranslate"><span class="pre">p0_7</span></code> for the
 first row, <code class="docutils literal notranslate"><span class="pre">p1_0</span></code>, <code class="docutils literal notranslate"><span class="pre">p1_1</span></code>, … <code class="docutils literal notranslate"><span class="pre">p1_7</span></code> for the second row, and <code class="docutils literal notranslate"><span class="pre">p2_0</span></code>,
 <code class="docutils literal notranslate"><span class="pre">p2_1</span></code>, … <code class="docutils literal notranslate"><span class="pre">p2_7</span></code> for the third row.</p>
-<p>You must call <code class="docutils literal notranslate"><span class="pre">resolve</span></code> on each output finder before it can be used.  This
-should be done at start time for the output values to be included in save
-states:</p>
-<div class="highlight-C++ notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">mmd2_state::machine_start</span><span class="p">()</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">m_digits</span><span class="p">.</span><span class="n">resolve</span><span class="p">();</span>
-<span class="w">    </span><span class="n">m_p</span><span class="p">.</span><span class="n">resolve</span><span class="p">();</span>
-<span class="w">    </span><span class="n">m_led_halt</span><span class="p">.</span><span class="n">resolve</span><span class="p">();</span>
-<span class="w">    </span><span class="n">m_led_hold</span><span class="p">.</span><span class="n">resolve</span><span class="p">();</span>
-
-<span class="w">    </span><span class="n">save_item</span><span class="p">(</span><span class="n">NAME</span><span class="p">(</span><span class="n">m_digit</span><span class="p">));</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<p>The output names may also be specified by providing an array of strings with
+the same dimensions as the output finder (i.e. a one-dimensional output finder
+requires a one-dimensional array of strings, a two-dimensional output finder
+requires a two-dimensional array of strings,</p>
+<p>The names may be changed during machine configuration by calling <code class="docutils literal notranslate"><span class="pre">set_name</span></code>
+for a zero-dimensional output finder or <code class="docutils literal notranslate"><span class="pre">set_names</span></code> for any other kind of
+output finder.  Names are specified the same way as during construction, i.e.
+as a format string and an index offset for each dimension, or as an array of
+strings with the same dimensions as the output finder.  Names will be
+interpreted relative to the device currently being configured.</p>
+<p>Note that output finders <em>do not</em> copy name format strings or arrays of output
+names.  The caller must ensure that the name format string or array of names
+remains valid until after validation and/or object resolution is complete.</p>
 <p>Output finders provide operators allowing them to be assigned from or cast to
 32-bit signed integers.  The assignment operator will send a notification if the
 new value is different to the output’s current value.</p>
